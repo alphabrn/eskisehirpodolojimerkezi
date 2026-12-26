@@ -1,0 +1,68 @@
+---
+import { site, telHref, whatsappHref, isPlaceholder, hoursLines } from '../data/site';
+import { services, servicePath } from '../data/services';
+import Icon from './Icon.astro';
+
+const year = new Date().getFullYear();
+const hours = hoursLines();
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="brand__name">{site.personName}</span>
+        <span class="brand__role">{site.role} · {site.clinicName}</span>
+        <p style="margin-top:.85rem">
+          {site.city}’de ayak ve tırnak sağlığına yönelik podolojik bakım ve bilgilendirme.
+        </p>
+        {
+          isPlaceholder(site.instagram) ? (
+            <span class="footer-social muted">
+              <Icon name="instagram" size={18} />
+              {site.instagram}
+            </span>
+          ) : (
+            <a class="footer-social" href={site.instagram} target="_blank" rel="noopener">
+              <Icon name="instagram" size={18} />
+              Instagram
+            </a>
+          )
+        }
+      </div>
+
+      <nav aria-labelledby="footer-hizmetler">
+        <h2 id="footer-hizmetler">Hizmetler</h2>
+        <ul>
+          {
+            services.map((service) => (
+              <li>
+                <a href={servicePath(service.slug)}>{service.title}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div>
+        <h2>İletişim</h2>
+        <ul>
+          <li><a href={telHref}>{site.phone}</a></li>
+          <li>
+            <a href={whatsappHref} target="_blank" rel="noopener">WhatsApp: {site.whatsapp}</a>
+          </li>
+          <li>{site.address}</li>
+          {hours.map((line) => <li>{line}</li>)}
+          <li><a href="/iletisim/">İletişim sayfası</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>
+        Bu sitedeki bilgiler genel bilgilendirme amaçlıdır; tanı ve tedavi yerine geçmez.
+      </p>
+      <p>© {year} {site.personName}</p>
+    </div>
+  </div>
+</footer>

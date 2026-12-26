@@ -1,0 +1,21 @@
+---
+import type { Service } from '../data/services';
+import { servicePath } from '../data/services';
+import Icon from './Icon.astro';
+
+interface Props {
+  service: Service;
+}
+
+const { service } = Astro.props;
+---
+
+<article class="card card--link">
+  <span class="card__icon"><Icon name={service.icon} size={24} /></span>
+  <h3><a href={servicePath(service.slug)}>{service.title}</a></h3>
+  <p>{service.short}</p>
+  <span class="card__more" aria-hidden="true">
+    Detaylı bilgi
+    <Icon name="arrowRight" size={17} />
+  </span>
+</article>

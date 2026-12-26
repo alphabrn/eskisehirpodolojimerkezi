@@ -1,0 +1,143 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ContactStrip from '../components/ContactStrip.astro';
+import MediaSlot from '../components/MediaSlot.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+import { breadcrumbSchema } from '../data/schema';
+
+const title = 'Hakkında – Podolog Ali Kadir Memişoğlu | Eskişehir';
+const description =
+  'Eskişehir’de podolojik bakım sunan Podolog Ali Kadir Memişoğlu ve çalışma yaklaşımı; hijyen, sterilizasyon ve kişiye özel değerlendirme hakkında bilgi.';
+
+const schemas = [
+  breadcrumbSchema([
+    { label: 'Ana Sayfa', path: '/' },
+    { label: 'Hakkında', path: '/hakkinda/' },
+  ]),
+];
+
+const approach = [
+  {
+    icon: 'clipboard',
+    title: 'Dinleme ve değerlendirme',
+    text: 'Randevu, şikâyetin dinlenmesi ve ayak yapısının gözden geçirilmesi için yeterli zaman ayrılacak şekilde planlanır.',
+  },
+  {
+    icon: 'shield',
+    title: 'Hijyen önceliği',
+    text: 'Uygulamalarda tek kullanımlık malzemeler ve sterilizasyon sürecinden geçirilmiş aletler kullanılır.',
+  },
+  {
+    icon: 'info',
+    title: 'Sade bilgilendirme',
+    text: 'Yapılan uygulama ve günlük bakım önerileri, anlaşılır bir dille aktarılır.',
+  },
+  {
+    icon: 'alert',
+    title: 'Gerektiğinde yönlendirme',
+    text: 'Hekim değerlendirmesi gerektiren bulgularda işlem yapılmaz; ilgili uzmana başvurmanız önerilir.',
+  },
+];
+
+const hygiene = [
+  'Eldiven, maske ve tek kullanımlık başlık gibi malzemeler her kişi için yenilenir.',
+  'Tekrar kullanılan aletler, her uygulamadan önce temizlik ve sterilizasyon sürecinden geçirilir.',
+  'Çalışma yüzeyleri ve cihazların dış yüzeyleri randevular arasında dezenfekte edilir.',
+  'Uygulama sırasında ortaya çıkan tozun ortama yayılmasını azaltmaya yönelik önlemler alınır.',
+  'Randevular, kişiler arasında yeterli zaman kalacak şekilde planlanır.',
+];
+---
+
+<BaseLayout title={title} description={description} path="/hakkinda/" schemas={schemas}>
+  <Breadcrumbs items={[{ label: 'Ana Sayfa', href: '/' }, { label: 'Hakkında' }]} />
+
+  <div class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">Hakkında</span>
+      <h1>Podolog {site.personName}</h1>
+      <p>
+        {site.city}’de ayak ve tırnak sağlığına yönelik podolojik bakım ve bilgilendirme.
+      </p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="hero__grid">
+        <div class="prose">
+          <p>
+            Podolog {site.personName}, {site.city}’de ayak ve tırnak sağlığına yönelik podolojik
+            bakım uygulamaları yapmaktadır. Çalışmalarında kişiye özel değerlendirme, hijyen
+            kurallarına uygun uygulama ve anlaşılır bir bilgilendirme yaklaşımını esas alır.
+          </p>
+          <p>
+            Her ayağın yapısı, alışkanlıkları ve ihtiyacı farklıdır. Bu nedenle randevularda
+            öncelikle şikâyet dinlenir; tırnak yapısı, cilt durumu ve ayakkabı alışkanlıkları
+            birlikte gözden geçirilir. Uygulanacak bakım ve sonrasında dikkat edilmesi gerekenler
+            adım adım anlatılır.
+          </p>
+          <p>
+            Podoloji; tıbbi tanı koyma ve tedavi uygulama alanı değildir. Değerlendirme sırasında
+            hekim görüşü gerektiren bir bulgu fark edildiğinde işlem yapılmaz ve ilgili uzmana
+            yönlendirme yapılır.
+          </p>
+        </div>
+
+        <div class="hero__media">
+          <MediaSlot src={site.aboutImage} alt="" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" aria-labelledby="calisma-yaklasimi">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="calisma-yaklasimi">Çalışma yaklaşımı</h2>
+      </div>
+      <div class="grid grid--4">
+        {
+          approach.map((item) => (
+            <article class="card">
+              <span class="card__icon"><Icon name={item.icon} size={23} /></span>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="hijyen">
+    <div class="wrap wrap--narrow prose">
+      <h2 id="hijyen">Hijyen ve sterilizasyon</h2>
+      <p>
+        Ayak bakımında kullanılan aletlerin hijyeni, uygulamanın en önemli parçalarından biridir.
+        Bu nedenle çalışma düzeni aşağıdaki esaslara göre kurulur:
+      </p>
+      <ul class="ticklist">
+        {hygiene.map((item) => <li>{item}</li>)}
+      </ul>
+
+      <div class="notice">
+        <p>
+          Bu sitede hasta yorumlarına, öncesi–sonrası görsellerine, fiyat bilgisine ve sonuç vaadi
+          içeren ifadelere yer verilmemektedir. İçerikler yalnızca genel bilgilendirme amaçlıdır
+          ve tanı ya da tedavi yerine geçmez.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <ContactStrip
+        title="Randevu oluşturmak için"
+        text="Telefonla arayabilir ya da WhatsApp üzerinden yazarak uygun bir saat belirleyebilirsiniz."
+      />
+    </div>
+  </section>
+</BaseLayout>

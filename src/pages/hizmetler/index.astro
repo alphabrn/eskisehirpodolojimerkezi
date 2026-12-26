@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import ContactStrip from '../../components/ContactStrip.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { services } from '../../data/services';
+import { breadcrumbSchema } from '../../data/schema';
+
+const title = 'Hizmetler – Eskişehir Podolog Ali Kadir Memişoğlu';
+const description =
+  'Eskişehir’de batık tırnak, nasır, tırnak mantarı, diyabetik ayak bakımı ve medikal ayak bakımı başlıklarında podolojik bakım hakkında bilgilendirme.';
+
+const schemas = [
+  breadcrumbSchema([
+    { label: 'Ana Sayfa', path: '/' },
+    { label: 'Hizmetler', path: '/hizmetler/' },
+  ]),
+];
+---
+
+<BaseLayout title={title} description={description} path="/hizmetler/" schemas={schemas}>
+  <Breadcrumbs items={[{ label: 'Ana Sayfa', href: '/' }, { label: 'Hizmetler' }]} />
+
+  <div class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">Podolojik Bakım</span>
+      <h1>Hizmetler</h1>
+      <p>
+        Ayak ve tırnak sağlığıyla ilgili sık karşılaşılan başlıklar. Aşağıdaki sayfalar
+        bilgilendirme amaçlıdır; uygulanacak bakım kişiye ve ayağın durumuna göre değerlendirilir.
+      </p>
+    </div>
+  </div>
+
+  <section class="section" aria-labelledby="hizmet-listesi">
+    <div class="wrap">
+      <h2 id="hizmet-listesi" class="visually-hidden">Hizmet listesi</h2>
+      <div class="grid grid--3">
+        {services.map((service) => <ServiceCard service={service} />)}
+      </div>
+
+      <div class="notice" style="margin-top:1.75rem">
+        <p>
+          <strong>Bilgilendirme:</strong> Podoloji; tıbbi tanı koyma ve tedavi uygulama alanı
+          değildir. Enfeksiyon şüphesi, iyileşmeyen yara ya da tıbbi değerlendirme gerektiren
+          bulgularda hekime başvurmanız önerilir. Diyabet ve dolaşım bozukluğu gibi durumlarda
+          bakım, hekim takibiyle birlikte planlanır.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <ContactStrip />
+    </div>
+  </section>
+</BaseLayout>

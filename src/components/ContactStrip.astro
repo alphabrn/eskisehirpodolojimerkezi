@@ -1,0 +1,51 @@
+---
+import { site, telHref, whatsappHref, isPlaceholder, hoursLines } from '../data/site';
+import Icon from './Icon.astro';
+
+interface Props {
+  title?: string;
+  text?: string;
+  showMapLink?: boolean;
+}
+
+const {
+  title = 'Randevu ve bilgi için iletişime geçin',
+  text = 'Ayağınızdaki durum hakkında bilgi almak veya randevu oluşturmak için telefonla arayabilir ya da WhatsApp üzerinden yazabilirsiniz.',
+  showMapLink = true,
+} = Astro.props;
+
+const hours = hoursLines();
+---
+
+<div class="contact-strip">
+  <h2>{title}</h2>
+  <p>{text}</p>
+
+  <div class="btn-row" style="margin-top:1.25rem">
+    <a class="btn btn--primary" href={telHref}>
+      <Icon name="phone" size={19} />
+      {isPlaceholder(site.phone) ? 'Telefonla Ara' : site.phone}
+    </a>
+    <a class="btn btn--wa" href={whatsappHref} target="_blank" rel="noopener">
+      <Icon name="whatsapp" size={18} />
+      WhatsApp'tan Yaz
+    </a>
+    {
+      showMapLink && (
+        <a class="btn btn--ghost" href="/iletisim/#harita">
+          <Icon name="mapPin" size={19} />
+          Haritada Gör
+        </a>
+      )
+    }
+  </div>
+
+  {
+    hours.length > 0 && (
+      <p class="small" style="margin-top:1.1rem;display:flex;align-items:center;gap:.5rem">
+        <Icon name="clock" size={17} />
+        <span>Çalışma saatleri: {hours.join(' · ')}</span>
+      </p>
+    )
+  }
+</div>

@@ -1,0 +1,181 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import ContactStrip from '../components/ContactStrip.astro';
+import MediaSlot from '../components/MediaSlot.astro';
+import Icon from '../components/Icon.astro';
+import { site, telHref, whatsappHref } from '../data/site';
+import { services } from '../data/services';
+
+const title = 'Podolog Ali Kadir Memişoğlu – Eskişehir Ayak Sağlığı Merkezi';
+const description =
+  'Eskişehir’de batık tırnak, nasır, tırnak mantarı, diyabetik ayak ve medikal ayak bakımı konularında podolojik bakım ve bilgilendirme. Randevu için iletişime geçin.';
+
+const reasons = [
+  {
+    icon: 'shield',
+    title: 'Hijyen ve sterilizasyon',
+    text: 'Uygulamalarda tek kullanımlık malzemeler ve sterilizasyon işleminden geçirilmiş aletler kullanılır.',
+  },
+  {
+    icon: 'clipboard',
+    title: 'Ayağa özel değerlendirme',
+    text: 'Her ayak farklıdır. Tırnak yapısı, cilt durumu ve ayakkabı alışkanlıkları birlikte değerlendirilir.',
+  },
+  {
+    icon: 'sparkle',
+    title: 'Uygun teknik ve ekipman',
+    text: 'Podolojide ayak ve tırnak sağlığına yönelik, bu alan için geliştirilmiş cihaz ve aletlerden yararlanılır.',
+  },
+  {
+    icon: 'alert',
+    title: 'Gerektiğinde hekime yönlendirme',
+    text: 'Tıbbi değerlendirme gerektiren bulgularda işlem yapılmaz; hekime başvurmanız önerilir.',
+  },
+];
+
+const steps = [
+  { title: 'Randevu', text: 'Telefon veya WhatsApp üzerinden size uygun bir saat belirlenir.' },
+  {
+    title: 'Değerlendirme',
+    text: 'Şikâyetiniz dinlenir; ayak, tırnak ve cilt durumu gözden geçirilir.',
+  },
+  {
+    title: 'Bakım / Uygulama',
+    text: 'Uygun görülen podolojik bakım, steril koşullarda ve kişiye göre uygulanır.',
+  },
+  {
+    title: 'Takip',
+    text: 'Günlük bakım önerileri paylaşılır; gerekiyorsa kontrol zamanı planlanır.',
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero__grid">
+        <div class="hero__text">
+          <span class="eyebrow">{site.city} · Podoloji</span>
+          <h1>{site.city}’de ayak ve tırnak sağlığınız için podolojik bakım</h1>
+          <p>
+            Batık tırnak, nasır, tırnak mantarı, diyabetik ayak ve medikal ayak bakımı gibi
+            konularda; hijyenik koşullarda, kişiye özel podolojik bakım ve bilgilendirme.
+          </p>
+
+          <div class="btn-row">
+            <a class="btn btn--primary" href={telHref}>
+              <Icon name="phone" size={19} />
+              Hemen Ara
+            </a>
+            <a class="btn btn--wa" href={whatsappHref} target="_blank" rel="noopener">
+              <Icon name="whatsapp" size={18} />
+              WhatsApp
+            </a>
+            <a class="btn btn--ghost" href="/hizmetler/">
+              Hizmetler
+              <Icon name="arrowRight" size={18} />
+            </a>
+          </div>
+
+          <ul class="hero__points">
+            <li><Icon name="check" size={18} /> <span>Tek kullanımlık ve sterilize edilmiş malzeme</span></li>
+            <li><Icon name="check" size={18} /> <span>Randevu ile, kişiye ayrılmış zaman</span></li>
+            <li><Icon name="check" size={18} /> <span>Gerekli durumlarda hekime yönlendirme</span></li>
+          </ul>
+        </div>
+
+        <div class="hero__media">
+          <MediaSlot src={site.heroImage} alt="" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="podoloji-nedir">
+    <div class="wrap wrap--narrow prose">
+      <h2 id="podoloji-nedir">Podoloji nedir?</h2>
+      <p>
+        Podoloji; ayak ve tırnak sağlığıyla ilgilenen, bakım ve koruma odaklı bir uygulama
+        alanıdır. Podolog; batık tırnak, nasır, kalınlaşmış tırnak gibi günlük yaşamı zorlaştıran
+        durumlarda, hijyen kurallarına uygun şekilde bakım uygular ve kişiye ayak bakımı
+        konusunda bilgi verir.
+      </p>
+      <p>
+        Podolojik bakım tıbbi tanı ve tedavi yerine geçmez. Enfeksiyon şüphesi, iyileşmeyen yara
+        veya tıbbi değerlendirme gerektiren bir bulgu olduğunda ilgili hekime başvurmanız önerilir.
+        Diyabet, dolaşım bozukluğu gibi durumlarda bakım, hekim takibiyle birlikte planlanır.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--soft" aria-labelledby="hizmetler">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="hizmetler">Hizmetler</h2>
+        <p>Ayak ve tırnak sağlığına yönelik, bilgilendirme amaçlı başlıklar.</p>
+      </div>
+      <div class="grid grid--3">
+        {services.map((service) => <ServiceCard service={service} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="neden-podolog">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="neden-podolog">Neden podolog?</h2>
+        <p>
+          Podolojik bakım, kozmetik amaçlı bakımdan farklı olarak ayak ve tırnak sağlığını
+          merkeze alır; hijyen ve uygun teknik ön plandadır.
+        </p>
+      </div>
+
+      <div class="grid grid--4">
+        {
+          reasons.map((reason) => (
+            <article class="card">
+              <span class="card__icon"><Icon name={reason.icon} size={23} /></span>
+              <h3>{reason.title}</h3>
+              <p>{reason.text}</p>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="notice" style="margin-top:1.5rem">
+        <p>
+          Ayak sağlığıyla ilgili şikâyetlerde kullanılan aletlerin hijyeni önemlidir. Podolojik
+          bakımda kullanılan aletler, her uygulama için tek kullanımlık ya da sterilizasyon
+          sürecinden geçirilmiş olacak şekilde hazırlanır.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" aria-labelledby="nasil-ilerler">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="nasil-ilerler">Süreç nasıl ilerler?</h2>
+        <p>Randevudan takibe kadar dört adım.</p>
+      </div>
+      <ol class="steps">
+        {
+          steps.map((step) => (
+            <li>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="iletisim-serit">
+    <div class="wrap">
+      <h2 id="iletisim-serit" class="visually-hidden">İletişim</h2>
+      <ContactStrip />
+    </div>
+  </section>
+</BaseLayout>

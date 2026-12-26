@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3faf8"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1200" height="10" fill="#2a9d8f"/>
+  <g transform="translate(96 150)">
+    <rect width="88" height="88" rx="21" fill="#2a9d8f"/>
+    <g transform="translate(12 12) scale(1.0)">
+      <path d="M32 25c7.2 0 12.2 5.6 12.2 13.1C44.2 47.6 38.6 54 32 54s-12.2-6.4-12.2-15.9C19.8 30.6 24.8 25 32 25z" fill="#fff"/>
+      <circle cx="21.4" cy="20.6" r="3.2" fill="#fff"/>
+      <circle cx="28.2" cy="17.4" r="3.4" fill="#fff"/>
+      <circle cx="35.6" cy="17.2" r="3.3" fill="#fff"/>
+      <circle cx="42.4" cy="19.4" r="3" fill="#fff"/>
+      <circle cx="47.4" cy="24.4" r="2.5" fill="#fff"/>
+    </g>
+  </g>
+  <text x="96" y="310" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="#1d2a32">Ali Kadir Memi&#351;o&#287;lu</text>
+  <text x="96" y="372" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="34" font-weight="500" fill="#21867a">Podolog &#183; Eski&#351;ehir Ayak Sa&#287;l&#305;&#287;&#305; Merkezi</text>
+  <text x="96" y="446" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="27" fill="#5f7480">Bat&#305;k t&#305;rnak &#183; Nas&#305;r &#183; T&#305;rnak mantar&#305; &#183; Diyabetik ayak bak&#305;m&#305;</text>
+  <text x="96" y="486" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="27" fill="#5f7480">Medikal ayak bak&#305;m&#305;</text>
+  <rect x="96" y="536" width="150" height="4" rx="2" fill="#2a9d8f"/>
+</svg>

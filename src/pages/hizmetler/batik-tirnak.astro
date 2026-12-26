@@ -1,0 +1,64 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+
+const lead =
+  'Tırnak kenarının çevresindeki deriye baskı yapmasıyla ortaya çıkan, yürürken ve ayakkabı giyerken rahatsızlık verebilen bir durumdur.';
+
+const causes = [
+  'Tırnağın çok kısa ya da kenarlarından yuvarlak kesilmesi',
+  'Dar, ucu sivri veya ayağı sıkan ayakkabılar',
+  'Tırnağa gelen darbeler ve tekrarlayan basınç (uzun yürüyüş, spor)',
+  'Kenarları içe doğru kıvrımlı, kalıtsal tırnak formu',
+  'Ayak terlemesinin fazla olması ve uzun süre nemli ortamda kalınması',
+  'Tırnak çevresindeki derinin kalınlaşması',
+];
+
+const help = [
+  'Tırnağın ve çevresindeki dokunun hijyenik koşullarda değerlendirilmesi',
+  'Baskı oluşturan tırnak kenarının dikkatli biçimde temizlenmesi ve düzenlenmesi',
+  'Tırnak formuna göre basıncı azaltmaya yönelik podolojik uygulamaların (tırnak teli, ortez benzeri yöntemler) değerlendirilmesi',
+  'Doğru tırnak kesimi, ayakkabı ve çorap seçimi konusunda bilgilendirme',
+  'Günlük bakım alışkanlıklarına yönelik öneriler',
+  'Tıbbi değerlendirme gerektiren bulgularda hekime yönlendirme',
+];
+
+const doctor = [
+  'Kızarıklık, şişlik, ısı artışı, akıntı gibi enfeksiyon düşündüren bulgular',
+  'Ateş ya da parmaktan yukarı doğru yayılan kızarıklık',
+  'Diyabet, dolaşım bozukluğu veya bağışıklık sistemini etkileyen bir hastalığın bulunması',
+  'Kan sulandırıcı ilaç kullanımı',
+  'Tırnak yapısında belirgin değişiklik ya da uzun süredir devam eden şikâyet',
+];
+
+const faq = [
+  {
+    q: 'Batık tırnak kendiliğinden geçer mi?',
+    a: 'Şikâyetin seyri kişiden kişiye ve tırnağın durumuna göre değişir. Hafif baskı hissi; ayakkabı değişikliği ve doğru tırnak kesimiyle azalabilir. Ağrı devam ediyorsa durumun değerlendirilmesi uygun olur.',
+  },
+  {
+    q: 'Podolojik bakım sırasında ağrı hissedilir mi?',
+    a: 'Hissedilenler kişiye ve ayağın durumuna göre değişir. Uygulama öncesinde ne yapılacağı anlatılır ve rahatsızlık hissini azaltacak şekilde ilerlenir. Belirgin ağrı söz konusuysa hekim değerlendirmesi önerilir.',
+  },
+  {
+    q: 'Tırnaklarımı nasıl kesmeliyim?',
+    a: 'Ayak tırnakları genellikle düz kesilir; köşeleri derin biçimde oyulmaz ve keskin kenarlar törpüyle yumuşatılır. Çok kısa kesmek, kenarların deriye baskı yapmasını kolaylaştırabilir.',
+  },
+  {
+    q: 'Ne sıklıkla kontrol gerekir?',
+    a: 'Sıklık; tırnak yapısına, ayakkabı alışkanlıklarına ve varsa ek sağlık durumlarına göre değişir. Değerlendirmenin ardından kişiye uygun bir aralık önerilir.',
+  },
+];
+---
+
+<ServiceLayout slug="batik-tirnak" lead={lead} causes={causes} help={help} doctor={doctor} faq={faq}>
+  <p>
+    Batık tırnak, tırnak kenarının yumuşak dokuya doğru ilerleyerek baskı oluşturmasıyla ortaya
+    çıkar. En sık ayak başparmağında görülür. Baskının sürmesi; hassasiyet, kızarıklık ve ağrı
+    gibi şikâyetlere yol açabilir.
+  </p>
+  <p>
+    Şikâyetin derecesi kişiden kişiye değişir. Erken dönemde yalnızca baskı hissi varken, ilerleyen
+    durumlarda yürümeyi zorlaştıran bir ağrı eşlik edebilir. Ayakta süregelen bir rahatsızlık
+    olduğunda durumun bir sağlık profesyoneli tarafından değerlendirilmesi önerilir.
+  </p>
+</ServiceLayout>

@@ -1,0 +1,183 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import {
+  site,
+  telHref,
+  whatsappHref,
+  mapsHref,
+  isPlaceholder,
+  hoursLines,
+} from '../data/site';
+import { breadcrumbSchema } from '../data/schema';
+
+const title = 'İletişim – Eskişehir Podolog Ali Kadir Memişoğlu';
+const description =
+  'Eskişehir Ayak Sağlığı Merkezi iletişim bilgileri: telefon, WhatsApp, adres, çalışma saatleri ve harita. Randevu için iletişime geçebilirsiniz.';
+
+const schemas = [
+  breadcrumbSchema([
+    { label: 'Ana Sayfa', path: '/' },
+    { label: 'İletişim', path: '/iletisim/' },
+  ]),
+];
+
+const hours = hoursLines();
+const hasMap = !isPlaceholder(site.mapEmbed);
+---
+
+<BaseLayout title={title} description={description} path="/iletisim/" schemas={schemas}>
+  <Breadcrumbs items={[{ label: 'Ana Sayfa', href: '/' }, { label: 'İletişim' }]} />
+
+  <div class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">İletişim</span>
+      <h1>Bize ulaşın</h1>
+      <p>
+        Randevu oluşturmak veya bilgi almak için telefonla arayabilir ya da WhatsApp üzerinden
+        yazabilirsiniz.
+      </p>
+    </div>
+  </div>
+
+  <section class="section" aria-labelledby="iletisim-bilgileri">
+    <div class="wrap">
+      <h2 id="iletisim-bilgileri" class="visually-hidden">İletişim bilgileri</h2>
+
+      <div class="grid grid--2">
+        <div class="card">
+          <h3>İletişim bilgileri</h3>
+          <ul class="info-list" style="margin-top:1rem">
+            <li>
+              <span class="info-list__icon"><Icon name="phone" size={20} /></span>
+              <span>
+                <span class="info-list__label">Telefon</span>
+                <span class="info-list__value"><a href={telHref}>{site.phone}</a></span>
+              </span>
+            </li>
+            <li>
+              <span class="info-list__icon"><Icon name="whatsapp" size={19} /></span>
+              <span>
+                <span class="info-list__label">WhatsApp</span>
+                <span class="info-list__value">
+                  <a href={whatsappHref} target="_blank" rel="noopener">{site.whatsapp}</a>
+                </span>
+              </span>
+            </li>
+            <li>
+              <span class="info-list__icon"><Icon name="mapPin" size={20} /></span>
+              <span>
+                <span class="info-list__label">Adres</span>
+                <span class="info-list__value">{site.address}</span>
+                {
+                  mapsHref && (
+                    <a class="card__more" href={mapsHref} target="_blank" rel="noopener">
+                      Google Haritalar’da aç
+                      <Icon name="arrowRight" size={16} />
+                    </a>
+                  )
+                }
+              </span>
+            </li>
+            <li>
+              <span class="info-list__icon"><Icon name="instagram" size={20} /></span>
+              <span>
+                <span class="info-list__label">Instagram</span>
+                <span class="info-list__value">
+                  {
+                    isPlaceholder(site.instagram) ? (
+                      site.instagram
+                    ) : (
+                      <a href={site.instagram} target="_blank" rel="noopener">
+                        Instagram sayfası
+                      </a>
+                    )
+                  }
+                </span>
+              </span>
+            </li>
+          </ul>
+
+          <div class="btn-row" style="margin-top:1.5rem">
+            <a class="btn btn--primary" href={telHref}>
+              <Icon name="phone" size={19} />
+              Ara
+            </a>
+            <a class="btn btn--wa" href={whatsappHref} target="_blank" rel="noopener">
+              <Icon name="whatsapp" size={18} />
+              WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Çalışma saatleri</h3>
+          <ul class="hours-list" style="margin-top:1rem">
+            {
+              hours.map((line) => {
+                const parts = line.split(':');
+                const hasLabel = parts.length > 1;
+                return (
+                  <li>
+                    {hasLabel ? (
+                      <>
+                        <b>{parts[0].trim()}</b>
+                        <span>{parts.slice(1).join(':').trim()}</span>
+                      </>
+                    ) : (
+                      <span>{line}</span>
+                    )}
+                  </li>
+                );
+              })
+            }
+          </ul>
+
+          <p class="small muted" style="margin-top:1rem">
+            Randevu ile çalışılmaktadır. Gelmeden önce telefonla ya da WhatsApp üzerinden saat
+            teyidi almanız önerilir.
+          </p>
+
+          <div class="notice" style="margin-top:1.25rem">
+            <p class="small">
+              Acil bir sağlık sorunu yaşadığınızı düşünüyorsanız lütfen en yakın sağlık kuruluşuna
+              başvurun.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" aria-labelledby="harita-baslik">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="harita-baslik">Konum</h2>
+        <p>{site.address}</p>
+      </div>
+
+      <div class="map" id="harita">
+        {
+          hasMap ? (
+            <iframe
+              src={site.mapEmbed}
+              title={`${site.clinicName} konumu`}
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            />
+          ) : (
+            <div class="map__placeholder">
+              <div>
+                <Icon name="mapPin" size={32} />
+                <p>
+                  Harita, Google Haritalar yerleştirme adresi eklendiğinde burada görünecektir.
+                </p>
+              </div>
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

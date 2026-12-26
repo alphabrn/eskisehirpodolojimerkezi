@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://eskisehirpodolojimerkezi.com/sitemap-index.xml

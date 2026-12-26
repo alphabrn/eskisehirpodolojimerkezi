@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import Icon from '../components/Icon.astro';
+import { services } from '../data/services';
+
+const title = 'Sayfa bulunamadı – Eskişehir Podolog Ali Kadir Memişoğlu';
+const description = 'Aradığınız sayfa bulunamadı. Ana sayfaya veya hizmet sayfalarına dönebilirsiniz.';
+---
+
+<BaseLayout title={title} description={description} path="/404/" noindex>
+  <section class="notfound">
+    <div class="wrap wrap--narrow">
+      <p class="notfound__code">404</p>
+      <h1>Sayfa bulunamadı</h1>
+      <p class="lead">
+        Aradığınız sayfa taşınmış ya da adresi değişmiş olabilir. Aşağıdaki bağlantılardan devam
+        edebilirsiniz.
+      </p>
+      <div class="btn-row" style="justify-content:center;margin-top:1.5rem">
+        <a class="btn btn--primary" href="/">
+          Ana sayfaya dön
+          <Icon name="arrowRight" size={18} />
+        </a>
+        <a class="btn btn--ghost" href="/iletisim/">İletişim</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" aria-labelledby="hizmet-baglantilari">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="hizmet-baglantilari">Hizmetler</h2>
+      </div>
+      <div class="grid grid--3">
+        {services.map((service) => <ServiceCard service={service} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

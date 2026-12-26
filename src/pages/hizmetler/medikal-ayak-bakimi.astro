@@ -1,0 +1,72 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+
+const lead =
+  'Ayak derisi ve tırnakların sağlığına odaklanan, steril aletlerle yapılan kapsamlı ayak bakımı uygulamasıdır.';
+
+const causes = [
+  'Tırnaklarını kesmekte zorlanan kişiler',
+  'Kalınlaşmış veya şekil değiştirmiş tırnakları olanlar',
+  'Ayak tabanında sertleşmiş doku ya da nasır oluşan kişiler',
+  'Uzun süre ayakta çalışanlar ve gün içinde çok yürüyenler',
+  'Ayak derisinde kuruluk ve çatlak eğilimi olanlar',
+  'Düzenli ayak bakımını alışkanlık hâline getirmek isteyenler',
+];
+
+const help = [
+  'Ayak ve tırnakların uygulama öncesinde değerlendirilmesi',
+  'Tırnakların uygun biçimde kesilmesi ve törpülenmesi',
+  'Kalınlaşmış tırnakların kontrollü biçimde inceltilmesi',
+  'Tırnak kenarlarının ve çevresindeki derinin düzenlenmesi',
+  'Sertleşmiş doku ve nasırların değerlendirilerek bakımı',
+  'Nemlendirme ve günlük bakım konusunda bilgilendirme',
+];
+
+const doctor = [
+  'Ayakta yara, akıntı veya iyileşmeyen çatlak bulunması',
+  'Kızarıklık, şişlik, ısı artışı gibi enfeksiyon düşündüren bulgular',
+  'Tırnakta hızla ilerleyen renk ya da yapı değişikliği',
+  'Diyabet, dolaşım bozukluğu veya ayakta his kaybı bulunması durumunda ilk değerlendirme',
+  'Ayakta süregelen ve nedeni bilinmeyen ağrı',
+];
+
+const faq = [
+  {
+    q: 'Medikal ayak bakımı ile kozmetik bakım arasındaki fark nedir?',
+    a: 'Medikal ayak bakımında ayak ve tırnak sağlığı ön plandadır. Uygulama, steril veya tek kullanımlık malzemelerle yapılır; görünümden çok ayağın durumu esas alınır. Değerlendirme sırasında tıbbi bir bulgu görülürse işlem yapılmaz ve hekime yönlendirme yapılır.',
+  },
+  {
+    q: 'Uygulama ne kadar sürer?',
+    a: 'Süre; ayağın durumuna ve yapılacak bakıma göre değişir. Randevu sırasında süreç hakkında bilgi verilir.',
+  },
+  {
+    q: 'Hijyen nasıl sağlanıyor?',
+    a: 'Kullanılan aletler her uygulama için sterilizasyon sürecinden geçirilir; uygun olan malzemelerde tek kullanımlık ürünler tercih edilir. Çalışma yüzeyleri randevular arasında dezenfekte edilir.',
+  },
+  {
+    q: 'Ne sıklıkla yaptırmak gerekir?',
+    a: 'Sıklık; tırnakların uzama hızına, ayak yapısına ve günlük alışkanlıklara göre kişiden kişiye değişir. Değerlendirme sonrasında uygun bir aralık önerilir.',
+  },
+];
+---
+
+<ServiceLayout
+  slug="medikal-ayak-bakimi"
+  lead={lead}
+  causes={causes}
+  help={help}
+  doctor={doctor}
+  faq={faq}
+  causesTitle="Kimler için uygundur?"
+  helpTitle="Uygulama neleri kapsar?"
+>
+  <p>
+    Medikal ayak bakımı; tırnakların düzenlenmesi, kalınlaşmış tırnakların inceltilmesi,
+    sertleşmiş doku ve nasırların değerlendirilmesi ile ayak derisinin bakımını kapsar. Kozmetik
+    amaçlı bakımdan farklı olarak ayak ve tırnak sağlığı ön plandadır.
+  </p>
+  <p>
+    Uygulama öncesinde ayağın genel durumu gözden geçirilir. Tıbbi değerlendirme gerektiren bir
+    bulgu görüldüğünde işlem yapılmaz; ilgili hekime başvurmanız önerilir.
+  </p>
+</ServiceLayout>
