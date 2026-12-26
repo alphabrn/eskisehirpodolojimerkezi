@@ -1,0 +1,15 @@
+---
+import { telHref, whatsappHref } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<nav class="dock" aria-label="Hızlı iletişim">
+  <a class="dock--primary" href={telHref}>
+    <Icon name="phone" size={17} />
+    Ara
+  </a>
+  <a href={whatsappHref} target="_blank" rel="noopener">
+    <Icon name="whatsapp" size={16} />
+    WhatsApp
+  </a>
+</nav>

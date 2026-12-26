@@ -1,0 +1,133 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/fraunces/opsz.css';
+import '../styles/base.css';
+import '../styles/components.css';
+
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import Dock from '../components/Dock.astro';
+import { site, absoluteUrl } from '../data/site';
+import { clinicSchema, websiteSchema } from '../data/schema';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Kanonik adres, ör. '/hizmetler/nasir/' */
+  path: string;
+  schemas?: Record<string, unknown>[];
+  noindex?: boolean;
+  /** Sayfa koyu bir görselle açılıyorsa üst bar şeffaf başlar. */
+  overHero?: boolean;
+}
+
+const {
+  title,
+  description,
+  path,
+  schemas = [],
+  noindex = false,
+  overHero = false,
+} = Astro.props;
+
+const canonical = absoluteUrl(path);
+const ogImage = absoluteUrl(site.ogImage);
+const graph = [clinicSchema(), websiteSchema(), ...schemas];
+---
+
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <!-- Yerel SEO -->
+    <meta name="geo.region" content="TR-26" />
+    <meta name="geo.placename" content={site.city} />
+    <meta name="author" content={site.personName} />
+    <meta name="language" content="Turkish" />
+    <meta name="theme-color" content="#0f2e2a" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:site_name" content={site.businessName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={site.businessName} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    {
+      graph.map((item) => (
+        <script type="application/ld+json" set:html={JSON.stringify(item)} is:inline />
+      ))
+    }
+  </head>
+
+  <body class={overHero ? '' : 'head-solid'}>
+    <a class="skip" href="#icerik">İçeriğe geç</a>
+    <SiteHeader overHero={overHero} />
+    <main id="icerik">
+      <slot />
+    </main>
+    <SiteFooter />
+    <Dock />
+
+    <script is:inline>
+      (function () {
+        /* Kaydırmayla beliren bölümler */
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var items = document.querySelectorAll('[data-reveal]');
+
+        if (reduce || !('IntersectionObserver' in window)) {
+          items.forEach(function (el) { el.classList.add('is-in'); });
+        } else {
+          var io = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('is-in');
+                io.unobserve(entry.target);
+              });
+            },
+            /* threshold 0: görünür alandan uzun bloklar da tetiklenir */
+            { rootMargin: '0px 0px -8% 0px', threshold: 0 }
+          );
+          items.forEach(function (el) { io.observe(el); });
+
+          /* Güvenlik ağı: 4 sn sonra hiçbir şey gizli kalmasın. */
+          window.setTimeout(function () {
+            items.forEach(function (el) { el.classList.add('is-in'); });
+          }, 4000);
+        }
+
+        /* Üst barın kaydırma durumu */
+        var head = document.querySelector('.site-head');
+        if (head) {
+          var onScroll = function () {
+            head.classList.toggle('is-stuck', window.scrollY > 24);
+          };
+          onScroll();
+          window.addEventListener('scroll', onScroll, { passive: true });
+        }
+      })();
+    </script>
+  </body>
+</html>

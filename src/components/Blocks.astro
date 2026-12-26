@@ -1,0 +1,63 @@
+---
+import Figure from './Figure.astro';
+import type { Block } from '../content/types';
+
+interface Props { blocks: Block[] }
+const { blocks } = Astro.props;
+---
+
+{
+  blocks.map((block) => {
+    if (block.type === 'p') return <p>{block.text}</p>;
+
+    if (block.type === 'h3') return <h3>{block.text}</h3>;
+
+    if (block.type === 'list')
+      return (
+        <ul>
+          {block.items.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      );
+
+    if (block.type === 'ol')
+      return (
+        <ol>
+          {block.items.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ol>
+      );
+
+    if (block.type === 'note')
+      return (
+        <aside class:list={['note', block.variant === 'warn' && 'note--warn']}>
+          {block.title && <p class="note__title">{block.title}</p>}
+          <p>{block.text}</p>
+        </aside>
+      );
+
+    if (block.type === 'quote')
+      return (
+        <blockquote class="quote">
+          {block.text}
+          {block.cite && <cite class="quote__cite">{block.cite}</cite>}
+        </blockquote>
+      );
+
+    if (block.type === 'image')
+      return (
+        <Figure
+          image={block.image}
+          alt={block.alt}
+          caption={block.caption}
+          ratio="wide"
+          sizes="(min-width: 1040px) 680px, 100vw"
+          widths={[480, 768, 1040]}
+        />
+      );
+
+    return null;
+  })
+}

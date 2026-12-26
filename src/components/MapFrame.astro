@@ -1,0 +1,39 @@
+---
+import Icon from './Icon.astro';
+import { site, isPlaceholder, mapsHref } from '../data/site';
+
+interface Props { wide?: boolean }
+const { wide = false } = Astro.props;
+
+const hasMap = !isPlaceholder(site.mapEmbed);
+---
+
+<div class:list={['map-frame', wide && 'map-frame--wide']} id="harita">
+  {
+    hasMap ? (
+      <iframe
+        src={site.mapEmbed}
+        title={`${site.clinicName} konumu`}
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      />
+    ) : (
+      <div class="map-frame__empty">
+        <Icon name="mapPin" size={26} />
+        <p>
+          Harita, Google Haritalar yerleştirme adresi eklendiğinde burada görünür.
+          <br />
+          {site.address}
+        </p>
+        {
+          mapsHref && (
+            <a class="arrow-link" href={mapsHref} target="_blank" rel="noopener">
+              Google Haritalar’da aç
+              <Icon name="arrowRight" size={16} />
+            </a>
+          )
+        }
+      </div>
+    )
+  }
+</div>

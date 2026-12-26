@@ -1,0 +1,26 @@
+---
+interface Crumb { label: string; href?: string }
+interface Props {
+  items: Crumb[];
+  /** Açık zeminli sayfalarda 'light' verin. */
+  tone?: 'dark' | 'light';
+}
+const { items, tone = 'dark' } = Astro.props;
+---
+
+<nav aria-label="Site içi konum">
+  <ol class:list={['crumbs', tone === 'light' && 'crumbs--light']}>
+    {
+      items.map((item, index) => (
+        <li>
+          {item.href && index !== items.length - 1 ? (
+            <a href={item.href}>{item.label}</a>
+          ) : (
+            <span aria-current="page">{item.label}</span>
+          )}
+          {index !== items.length - 1 && <span class="crumbs__sep" aria-hidden="true">/</span>}
+        </li>
+      ))
+    }
+  </ol>
+</nav>

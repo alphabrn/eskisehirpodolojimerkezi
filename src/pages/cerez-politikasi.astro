@@ -1,0 +1,101 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Label from '../components/Label.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+import { breadcrumbSchema } from '../data/schema';
+
+const title = 'Çerez Politikası – Eskişehir Ayak Sağlığı Merkezi';
+const description =
+  'Bu sitede kullanılan çerezler, üçüncü taraf içerikler ve çerez tercihlerinin tarayıcı üzerinden nasıl yönetileceği hakkında bilgilendirme.';
+
+const schemas = [
+  breadcrumbSchema([
+    { label: 'Ana Sayfa', path: '/' },
+    { label: 'Çerez Politikası', path: '/cerez-politikasi/' },
+  ]),
+];
+---
+
+<Layout title={title} description={description} path="/cerez-politikasi/" schemas={schemas}>
+  <section class="band band--sand band--tight">
+    <div class="shell shell--wide">
+      <div>
+        <Crumbs tone="light" items={[{ label: 'Ana Sayfa', href: '/' }, { label: 'Çerez Politikası' }]} />
+      </div>
+      <Label num="→" text="Yasal" />
+      <h1 style="max-width:18ch">Çerez Politikası</h1>
+      <p class="lede" style="margin-top:1rem">
+        Bu sitede hangi çerezlerin kullanıldığı ve tercihlerinizi nasıl yönetebileceğiniz
+        hakkında bilgilendirme.
+      </p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="shell shell--wide">
+      <article class="prose">
+        <h2>1. Çerez nedir?</h2>
+        <p>
+          Çerezler, ziyaret ettiğiniz internet siteleri tarafından tarayıcınıza kaydedilen küçük
+          metin dosyalarıdır. Sitenin düzgün çalışmasını sağlamak, tercihleri hatırlamak veya
+          kullanım istatistikleri oluşturmak amacıyla kullanılabilirler.
+        </p>
+
+        <h2>2. Bu sitede kullanılan çerezler</h2>
+        <p>
+          Bu site statik olarak yayınlanan, sunucu tarafında veri işlemeyen bir bilgilendirme
+          sitesidir. Site kendi adına <strong>analiz, reklam veya takip çerezi kullanmaz</strong>.
+          Üyelik, oturum veya kişiselleştirme amacıyla çerez yerleştirilmez.
+        </p>
+        <p>
+          Sitede kullanılan yazı tipleri sunucumuzdan sunulmaktadır; bu nedenle yazı tipleri için
+          üçüncü taraf bir bağlantı kurulmaz.
+        </p>
+
+        <h2>3. Üçüncü taraf içerikler</h2>
+        <p>
+          İletişim sayfasında yer alan <strong>Google Haritalar</strong> yerleştirmesi, harita
+          görüntülendiğinde Google tarafından çerez yerleştirilmesine veya benzeri teknolojilerin
+          kullanılmasına yol açabilir. Bu çerezler Google’ın kendi politikaları kapsamındadır ve
+          bu site tarafından okunamaz.
+        </p>
+        <p>
+          WhatsApp bağlantılarına tıkladığınızda ilgili uygulamaya veya WhatsApp’ın internet
+          sitesine yönlendirilirsiniz; bu noktadan sonrası WhatsApp’ın kendi koşullarına tabidir.
+        </p>
+
+        <h2>4. Çerezleri yönetme</h2>
+        <p>
+          Tarayıcınızın ayarlarından çerezleri silebilir, engelleyebilir veya çerez yerleştirilmeden
+          önce uyarı verilmesini sağlayabilirsiniz. Yöntem tarayıcıdan tarayıcıya değişir; ilgili
+          tarayıcının yardım sayfalarından ayrıntılı bilgiye ulaşabilirsiniz.
+        </p>
+        <p>
+          Çerezleri engellemeniz durumunda bu sitenin temel işlevleri etkilenmez; yalnızca gömülü
+          harita gibi üçüncü taraf içerikler düzgün görüntülenmeyebilir.
+        </p>
+
+        <h2>5. Değişiklikler</h2>
+        <p>
+          Bu politika, sitede yapılan teknik değişikliklere veya mevzuattaki güncellemelere bağlı
+          olarak yenilenebilir. Güncel metin her zaman bu sayfada yayımlanır.
+        </p>
+
+        <h2>6. İletişim</h2>
+        <p>
+          Çerez kullanımına ilişkin sorularınız için {site.dataController} ile
+          {' '}{site.email} adresinden veya {site.phone} numarasından iletişime geçebilirsiniz.
+        </p>
+
+        <p style="margin-top:2rem">
+          <a class="arrow-link" href="/kvkk/">
+            KVKK Aydınlatma Metni
+            <Icon name="arrowRight" size={17} />
+          </a>
+        </p>
+      </article>
+    </div>
+  </section>
+</Layout>

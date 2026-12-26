@@ -1,40 +1,83 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import ServiceCard from '../components/ServiceCard.astro';
+import { Picture } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Label from '../components/Label.astro';
 import Icon from '../components/Icon.astro';
-import { services } from '../data/services';
+import { img } from '../images';
+import { services, servicePath, serviceNumber } from '../content/services';
+import { telHref } from '../data/site';
 
 const title = 'Sayfa bulunamadı – Eskişehir Podolog Ali Kadir Memişoğlu';
 const description = 'Aradığınız sayfa bulunamadı. Ana sayfaya veya hizmet sayfalarına dönebilirsiniz.';
 ---
 
-<BaseLayout title={title} description={description} path="/404/" noindex>
-  <section class="notfound">
-    <div class="wrap wrap--narrow">
-      <p class="notfound__code">404</p>
-      <h1>Sayfa bulunamadı</h1>
-      <p class="lead">
-        Aradığınız sayfa taşınmış ya da adresi değişmiş olabilir. Aşağıdaki bağlantılardan devam
-        edebilirsiniz.
-      </p>
-      <div class="btn-row" style="justify-content:center;margin-top:1.5rem">
-        <a class="btn btn--primary" href="/">
-          Ana sayfaya dön
-          <Icon name="arrowRight" size={18} />
-        </a>
-        <a class="btn btn--ghost" href="/iletisim/">İletişim</a>
+<Layout title={title} description={description} path="/404/" noindex overHero>
+  <section class="phero">
+    <div class="phero__media">
+      <Picture
+        src={img('texture')}
+        formats={['avif', 'webp']}
+        alt=""
+        widths={[640, 1024, 1600]}
+        sizes="100vw"
+        loading="eager"
+        decoding="sync"
+      />
+    </div>
+    <div class="phero__scrim" aria-hidden="true"></div>
+    <div class="phero__inner">
+      <div class="shell shell--wide">
+        <Label num="404" text="Sayfa bulunamadı" />
+        <h1 style="max-width:16ch">Aradığınız sayfa burada değil</h1>
+        <p class="phero__lede">
+          Sayfa taşınmış ya da adresi değişmiş olabilir. Aşağıdaki bağlantılardan devam
+          edebilirsiniz.
+        </p>
+        <div class="btn-group" style="margin-top:2rem">
+          <a class="btn btn--light" href="/">
+            Ana sayfa
+            <Icon name="arrowRight" size={17} />
+          </a>
+          <a class="btn btn--ghost-light" href={telHref}>
+            <Icon name="phone" size={17} />
+            Randevu için arayın
+          </a>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section section--soft" aria-labelledby="hizmet-baglantilari">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="hizmet-baglantilari">Hizmetler</h2>
-      </div>
-      <div class="grid grid--3">
-        {services.map((service) => <ServiceCard service={service} />)}
+  <section class="band">
+    <div class="shell shell--wide">
+      <Label num="→" text="Hizmetler" />
+      <div class="rows">
+        {
+          services.map((service) => (
+            <article class="row">
+              <span class="row__num">{serviceNumber(service.slug)}</span>
+              <div class="row__body">
+                <h2 class="row__title">
+                  <a href={servicePath(service.slug)}>{service.title}</a>
+                </h2>
+                <p class="row__desc">{service.summary}</p>
+              </div>
+              <span class="row__thumb">
+                <Picture
+                  src={img(service.image)}
+                  formats={['avif', 'webp']}
+                  alt=""
+                  widths={[160, 240]}
+                  sizes="112px"
+                  loading="lazy"
+                />
+              </span>
+              <span class="row__go" aria-hidden="true">
+                <Icon name="arrowRight" size={18} />
+              </span>
+            </article>
+          ))
+        }
       </div>
     </div>
   </section>
-</BaseLayout>
+</Layout>

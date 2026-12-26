@@ -1,0 +1,50 @@
+---
+import { Picture } from 'astro:assets';
+import { img, STOCK_NOTE } from '../images';
+
+interface Props {
+  /** src/images/index.ts içindeki görsel anahtarı */
+  image: string;
+  alt: string;
+  caption?: string;
+  ratio?: 'wide' | 'tall' | 'square' | 'portrait' | 'free';
+  sizes?: string;
+  widths?: number[];
+  priority?: boolean;
+  /** "Temsili görseldir" notunu gizlemek için false verin */
+  note?: boolean;
+  class?: string;
+}
+
+const {
+  image,
+  alt,
+  caption,
+  ratio = 'wide',
+  sizes = '(min-width: 900px) 55vw, 100vw',
+  widths = [480, 768, 1100, 1600],
+  priority = false,
+  note = true,
+  class: className,
+} = Astro.props;
+
+const source = img(image);
+const parts = [caption, note && STOCK_NOTE].filter(Boolean);
+const captionText = parts.join(' · ');
+---
+
+<figure class:list={['figure', `figure--${ratio}`, className]}>
+  <div class="figure__frame">
+    <Picture
+      src={source}
+      formats={['avif', 'webp']}
+      alt={alt}
+      widths={widths}
+      sizes={sizes}
+      loading={priority ? 'eager' : 'lazy'}
+      decoding={priority ? 'sync' : 'async'}
+      fetchpriority={priority ? 'high' : 'auto'}
+    />
+  </div>
+  {captionText && <figcaption>{captionText}</figcaption>}
+</figure>

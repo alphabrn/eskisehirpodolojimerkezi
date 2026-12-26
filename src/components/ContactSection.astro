@@ -1,0 +1,86 @@
+---
+import Label from './Label.astro';
+import Icon from './Icon.astro';
+import MapFrame from './MapFrame.astro';
+import { site, telHref, whatsappHref, isPlaceholder, hoursRows } from '../data/site';
+
+interface Props {
+  num?: string;
+  title?: string;
+  text?: string;
+}
+
+const {
+  num = '—',
+  title = 'Randevu ve bilgi',
+  text = 'Şikâyetiniz hakkında bilgi almak veya randevu oluşturmak için telefonla arayabilir ya da WhatsApp üzerinden yazabilirsiniz.',
+} = Astro.props;
+
+const rows = hoursRows();
+---
+
+<section class="band band--forest" aria-labelledby="iletisim-bolumu">
+  <div class="shell shell--wide">
+    <div class="g12">
+      <div class="c-5" data-reveal>
+        <Label num={num} text="İletişim" />
+        <h2 id="iletisim-bolumu" style="max-width:12ch">{title}</h2>
+        <p style="max-width:42ch">{text}</p>
+
+        <div class="btn-group" style="margin-top:1.75rem">
+          <a class="btn btn--light" href={telHref}>
+            <Icon name="phone" size={17} />
+            Telefonla ara
+          </a>
+          <a class="btn btn--ghost-light" href={whatsappHref} target="_blank" rel="noopener">
+            <Icon name="whatsapp" size={17} />
+            WhatsApp
+          </a>
+        </div>
+
+        <dl class="contact-list" style="margin-top:2.5rem">
+          <div class="contact-list__item">
+            <dt>Telefon</dt>
+            <dd><a class="ulink" href={telHref}>{site.phone}</a></dd>
+          </div>
+          <div class="contact-list__item">
+            <dt>Adres</dt>
+            <dd>{site.address}</dd>
+          </div>
+          {
+            !isPlaceholder(site.email) && (
+              <div class="contact-list__item">
+                <dt>E-posta</dt>
+                <dd><a class="ulink" href={`mailto:${site.email}`}>{site.email}</a></dd>
+              </div>
+            )
+          }
+        </dl>
+
+        {
+          rows.length > 0 && (
+            <ul class="hours" style="margin-top:1.5rem">
+              {rows.map((row) => (
+                <li>
+                  <b>{row.label}</b>
+                  <span>{row.value}</span>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+
+        <p style="margin-top:2rem">
+          <a class="arrow-link" href="/iletisim/">
+            İletişim sayfası ve randevu formu
+            <Icon name="arrowRight" size={17} />
+          </a>
+        </p>
+      </div>
+
+      <div class="c-6 start-7" data-reveal style="--reveal-delay:120ms">
+        <MapFrame />
+      </div>
+    </div>
+  </div>
+</section>

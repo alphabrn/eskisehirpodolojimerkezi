@@ -4,6 +4,8 @@ Podolog Ali Kadir Memişoğlu – Eskişehir Ayak Sağlığı Merkezi için stat
 mobil öncelikli tanıtım sitesi.
 
 - **Teknoloji:** [Astro](https://astro.build) + düz CSS (framework yok)
+- **Tipografi:** Fraunces (başlıklar) + Inter (metin), `@fontsource` ile kendi
+  sunucumuzdan sunulur — üçüncü taraf yazı tipi bağlantısı yoktur
 - **Yayın:** GitHub Pages (GitHub Actions ile otomatik)
 - **Alan adı:** https://eskisehirpodolojimerkezi.com
 
@@ -11,45 +13,54 @@ mobil öncelikli tanıtım sitesi.
 
 ## 1) Doldurulması gereken bilgiler
 
-Tüm iletişim bilgileri **tek bir dosyadadır:** [`src/data/site.ts`](src/data/site.ts)
+Tüm iletişim ve kurum bilgileri **tek bir dosyadadır:**
+[`src/data/site.ts`](src/data/site.ts)
 
-Aşağıdaki alanlardaki `{{...}}` yer tutucularını gerçek bilgilerle değiştirin.
-Site genelindeki bütün telefon, WhatsApp, adres, saat ve harita alanları
-otomatik güncellenir; başka hiçbir dosyaya dokunmanız gerekmez.
+Aşağıdaki `{{...}}` yer tutucularını gerçek bilgilerle değiştirin; site
+genelindeki bütün alanlar otomatik güncellenir.
 
-| Alan | Yer tutucu | Nasıl doldurulur | Örnek |
-| --- | --- | --- | --- |
-| `phone` | `{{TELEFON}}` | Ekranda görünecek telefon numarası | `0222 000 00 00` |
-| `whatsapp` | `{{WHATSAPP}}` | Ülke kodlu, yalnızca rakam | `905550000000` |
-| `address` | `{{ADRES}}` | Açık adres | `... Mah. ... Cad. No:1, Odunpazarı/Eskişehir` |
-| `hours` | `{{SAATLER}}` | Çalışma saatleri. Her satır `\n` ile ayrılır | `'Pazartesi - Cuma: 09:00 - 18:00\nCumartesi: 10:00 - 16:00\nPazar: Kapalı'` |
-| `instagram` | `{{INSTAGRAM}}` | Tam Instagram adresi | `https://www.instagram.com/kullaniciadi` |
-| `mapEmbed` | `{{HARITA}}` | Google Haritalar yerleştirme adresi (aşağıya bakın) | `https://www.google.com/maps/embed?pb=...` |
-| `logo` | `{{LOGO}}` | Logo dosyasının yolu | `/images/logo.svg` |
+| Alan | Yer tutucu | Nasıl doldurulur |
+| --- | --- | --- |
+| `phone` | `{{TELEFON}}` | Ekranda görünecek telefon: `0222 000 00 00` |
+| `whatsapp` | `{{WHATSAPP}}` | Ülke kodlu, yalnızca rakam: `905550000000` |
+| `address` | `{{ADRES}}` | Açık adres |
+| `hours` | `{{SAATLER}}` | Satırlar `\n` ile ayrılır: `'Pazartesi - Cuma: 09:00 - 18:00\nCumartesi: 10:00 - 16:00'` |
+| `instagram` | `{{INSTAGRAM}}` | Tam adres: `https://www.instagram.com/kullaniciadi` |
+| `mapEmbed` | `{{HARITA}}` | Google Haritalar yerleştirme adresi (aşağıya bakın) |
+| `logo` | `{{LOGO}}` | `/images/logo.svg` |
+| `email` | `{{EPOSTA}}` | İletişim ve KVKK metinlerinde kullanılır |
+| `directions` | `{{ULASIM}}` | İletişim sayfasındaki ulaşım/otopark notu |
+| `dataController` | `{{VERI_SORUMLUSU}}` | KVKK metinlerindeki veri sorumlusu unvanı |
+| `portrait` | `{{PORTRE}}` | Hakkında sayfasındaki portre: `/images/portre.jpg` |
+| `bioEducation` | `{{EGITIM}}` | Hakkında sayfasındaki eğitim bilgisi |
+| `bioExperience` | `{{DENEYIM}}` | Mesleki geçmiş |
+| `bioMemberships` | `{{UYELIKLER}}` | Üyelikler |
+
+> Mesleki bilgiler bilerek yer tutucu bırakılmıştır: doğrulanmamış eğitim,
+> unvan veya tarih bilgisi yazılmamalıdır.
+
+Yer tutucular doldurulana kadar site **bozulmaz**: harita yerine bilgilendirme
+paneli görünür, Instagram bağlantı yerine düz metin olarak gösterilir, randevu
+formu ise telefonla aramaya yönlendirir.
 
 ### Google Haritalar adresi nasıl alınır?
 
 Google Haritalar → işletmeyi bulun → **Paylaş** → **Harita yerleştir** →
-`<iframe src="...">` içindeki **yalnızca `src` adresini** kopyalayıp `mapEmbed`
-alanına yapıştırın. Adres eklenene kadar harita yerine bilgilendirme kutusu görünür.
+`<iframe src="...">` içindeki **yalnızca `src` adresini** kopyalayın.
 
 ### İsteğe bağlı alanlar
 
 | Alan | Açıklama |
 | --- | --- |
-| `heroImage` | Ana sayfadaki görsel alanı. Boşsa nötr bir marka paneli görünür. |
-| `aboutImage` | Hakkında sayfasındaki görsel alanı. |
-| `openingHoursSchema` | Arama motorları için makine okunur saatler. Örn. `['Mo-Fr 09:00-18:00']` |
-| `ogImage` | Paylaşım görseli (varsayılan: `/og.png`) |
-
-Görselleri `public/images/` klasörüne koyup yolu `/images/dosya.jpg` biçiminde yazın.
+| `openingHoursSchema` | Arama motorları için makine okunur saatler: `['Mo-Fr 09:00-18:00']` |
+| `ogImage` | Paylaşım görseli (varsayılan `/og.png`) |
 
 ---
 
 ## 2) Geliştirme
 
 ```bash
-npm install       # bağımlılıklar
+npm install
 npm run dev       # http://localhost:4321
 npm run build     # dist/ klasörüne üretim derlemesi
 npm run preview   # derlenmiş sitenin önizlemesi
@@ -59,47 +70,92 @@ Node.js 22.23.4 veya üzeri gerekir.
 
 ---
 
-## 3) Sayfa yapısı
+## 3) Sayfa yapısı (20 sayfa)
 
 ```
-/                              Ana sayfa
-/hizmetler/                    Hizmetler listesi
-/hizmetler/batik-tirnak/       Batık Tırnak
-/hizmetler/nasir/              Nasır
-/hizmetler/tirnak-mantari/     Tırnak Mantarı
-/hizmetler/diyabetik-ayak/     Diyabetik Ayak Bakımı
-/hizmetler/medikal-ayak-bakimi/ Medikal Ayak Bakımı
-/hakkinda/                     Hakkında
-/iletisim/                     İletişim
-404                            Sayfa bulunamadı
+/                                 Ana sayfa
+/hizmetler/                       Hizmetler listesi
+/hizmetler/batik-tirnak/          Batık Tırnak
+/hizmetler/nasir/                 Nasır
+/hizmetler/tirnak-mantari/        Tırnak Mantarı
+/hizmetler/diyabetik-ayak/        Diyabetik Ayak Bakımı
+/hizmetler/medikal-ayak-bakimi/   Medikal Ayak Bakımı
+/hizmetler/topuk-catlaklari/      Topuk Çatlakları
+/hizmetler/tirnak-teli/           Tırnak Teli (ortonik tel)
+/hizmetler/sigil-bakimi/          Siğil: değerlendirme ve yönlendirme
+/hizmetler/ayak-bakimi-onerileri/ Ayak Bakımı Önerileri
+/hakkinda/                        Hakkında
+/rehber/                          Ayak Sağlığı Rehberi
+/rehber/tirnak-kesimi/            Yazı
+/rehber/ayakkabi-secimi/          Yazı
+/rehber/ayak-terlemesi/           Yazı
+/iletisim/                        İletişim + randevu formu
+/kvkk/                            KVKK Aydınlatma Metni
+/cerez-politikasi/                Çerez Politikası
+404                               Sayfa bulunamadı
 ```
 
-Hizmet başlıkları ve kart metinleri: `src/data/services.ts`
-Sayfa içerikleri: `src/pages/` altındaki ilgili `.astro` dosyası.
+### İçerik nerede?
+
+| Ne | Nerede |
+| --- | --- |
+| Hizmet metinleri | `src/content/services/<slug>.ts` |
+| Rehber yazıları | `src/content/articles/<slug>.ts` |
+| Hizmet sırası, öne çıkanlar | `src/content/services/index.ts` |
+| Görsel kayıtları | `src/images/index.ts` (kaynaklar: [IMAGES.md](IMAGES.md)) |
+| Sayfa düzenleri | `src/pages/` |
+
+Hizmet ve yazı sayfaları blok tabanlıdır (`p`, `h3`, `list`, `ol`, `note`,
+`quote`, `image`). Yeni bir hizmet eklemek için `src/content/services/` altına
+bir dosya ekleyip `index.ts` içindeki diziye koymanız yeterlidir; sayfa, menü,
+site haritası ve yapısal veri otomatik oluşur.
 
 ---
 
-## 4) Yayınlama
+## 4) Randevu formu
 
-`main` dalına yapılan her push, `.github/workflows/deploy.yml` üzerinden
-siteyi otomatik olarak GitHub Pages'e yayınlar.
-
-- Özel alan adı `public/CNAME` dosyasında tanımlıdır.
-- Site adresi `astro.config.mjs` içindeki `site` alanındadır.
+İletişim sayfasındaki form **sunucuya veri göndermez**. Girilen bilgilerden bir
+WhatsApp mesajı taslağı oluşturur ve `wa.me` bağlantısını açar. Bu nedenle
+backend, veritabanı veya üçüncü taraf form servisi gerekmez.
 
 ---
 
-## 5) İçerik kuralları (önemli)
+## 5) Yayınlama
 
-Site, sağlık alanındaki tanıtım kurallarına uygun olacak şekilde hazırlanmıştır.
-İçerik eklerken şunlara dikkat edin:
+`main` dalına yapılan her push, `.github/workflows/deploy.yml` üzerinden siteyi
+GitHub Pages'e yayınlar.
 
-- Yalnızca **bilgilendirme** amaçlı metin yazın.
-- Hasta yorumu, teşekkür mesajı veya referans **eklemeyin**.
+- Özel alan adı: `public/CNAME`
+- Site adresi: `astro.config.mjs` içindeki `site` alanı
+
+---
+
+## 6) İçerik kuralları (önemli)
+
+Site, sağlık alanındaki tanıtım kurallarına uygun hazırlanmıştır. İçerik
+eklerken:
+
+- Yalnızca **bilgilendirme** amaçlı yazın.
+- Hasta yorumu, teşekkür mesajı, referans **eklemeyin**.
 - Öncesi–sonrası görseli **kullanmayın**.
-- "Garanti", "kesin çözüm", "%100", "en iyi", "tek seferde" gibi **sonuç vaadi
-  içeren ifadeler kullanmayın**.
-- Fiyat, indirim ve kampanya bilgisi **paylaşmayın**.
+- "Garanti", "kesin çözüm", "%100", "en iyi", "tek seans" gibi **sonuç vaadi**
+  içeren ifadeler kullanmayın.
+- Fiyat, indirim, kampanya bilgisi **paylaşmayın**.
 - Başka kurum veya kişilerle **karşılaştırma yapmayın**.
-- Podolojinin tanı ve tedavi yerine geçmediğini belirten bilgilendirme
-  notlarını kaldırmayın.
+- Podologun tanı koymadığını/tedavi uygulamadığını belirten bilgilendirme
+  notlarını kaldırmayın. "Muayene" yerine "Değerlendirme" kullanın.
+
+---
+
+## 7) Kalite ölçümleri
+
+Son derlemede ölçülen değerler (Lighthouse, mobil ayarlar):
+
+| Sayfa | Performans | Erişilebilirlik | En İyi Uygulamalar | SEO |
+| --- | --- | --- | --- | --- |
+| Ana sayfa | 100 | 100 | 100 | 100 |
+| Hizmet sayfası | 99 | 100 | 100 | 100 |
+| İletişim | 99 | 100 | 100 | 100 |
+
+axe-core (WCAG 2.1 A/AA): 11 sayfa × 3 ekran genişliği (390/768/1440) →
+**0 ihlal**.

@@ -1,0 +1,159 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Label from '../components/Label.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Icon from '../components/Icon.astro';
+import { site, isPlaceholder } from '../data/site';
+import { breadcrumbSchema } from '../data/schema';
+
+const title = 'KVKK Aydınlatma Metni – Eskişehir Ayak Sağlığı Merkezi';
+const description =
+  'Kişisel Verilerin Korunması Kanunu kapsamında aydınlatma metni: işlenen veriler, işleme amaçları, hukuki sebepler, saklama süresi ve ilgili kişinin hakları.';
+
+const schemas = [
+  breadcrumbSchema([
+    { label: 'Ana Sayfa', path: '/' },
+    { label: 'KVKK Aydınlatma Metni', path: '/kvkk/' },
+  ]),
+];
+---
+
+<Layout title={title} description={description} path="/kvkk/" schemas={schemas}>
+  <section class="band band--sand band--tight">
+    <div class="shell shell--wide">
+      <div>
+        <Crumbs tone="light" items={[{ label: 'Ana Sayfa', href: '/' }, { label: 'KVKK Aydınlatma Metni' }]} />
+      </div>
+      <Label num="→" text="Yasal" />
+      <h1 style="max-width:18ch">KVKK Aydınlatma Metni</h1>
+      <p class="lede" style="margin-top:1rem">
+        6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında, veri sorumlusu sıfatıyla
+        hazırlanan aydınlatma metnidir.
+      </p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="shell shell--wide">
+      <article class="prose">
+        <h2>1. Veri sorumlusu</h2>
+        <p>
+          Bu internet sitesi kapsamında işlenen kişisel veriler bakımından veri sorumlusu
+          <strong> {site.dataController}</strong>’dur.
+        </p>
+        <ul>
+          <li>Adres: {site.address}</li>
+          <li>Telefon: {site.phone}</li>
+          <li>E-posta: {site.email}</li>
+        </ul>
+
+        <h2>2. İşlenen kişisel veriler</h2>
+        <p>
+          Bu sitede ziyaretçilerden otomatik olarak kişisel veri toplayan bir form, üyelik veya
+          analiz aracı bulunmamaktadır. Kişisel verileriniz yalnızca sizin iletişime geçmeniz
+          hâlinde işlenir:
+        </p>
+        <ul>
+          <li><strong>Kimlik bilgisi:</strong> ad, soyad</li>
+          <li><strong>İletişim bilgisi:</strong> telefon numarası, varsa e-posta adresi</li>
+          <li>
+            <strong>Talep içeriği:</strong> randevu talebinizde veya mesajınızda paylaşmayı tercih
+            ettiğiniz bilgiler
+          </li>
+        </ul>
+        <p>
+          Sitedeki randevu talep formu, verilerinizi herhangi bir sunucuya göndermez. Form
+          yalnızca girdiğiniz bilgilerden bir WhatsApp mesajı taslağı oluşturur; mesajı gönderip
+          göndermemek sizin tercihinizdedir.
+        </p>
+
+        <h2>3. Kişisel verilerin işlenme amaçları</h2>
+        <ul>
+          <li>Randevu taleplerinin alınması, planlanması ve yönetilmesi</li>
+          <li>Tarafınıza bilgi verilmesi ve sorularınızın yanıtlanması</li>
+          <li>Hizmet sunumunun gerektirdiği iletişimin sağlanması</li>
+          <li>Hukuki yükümlülüklerin yerine getirilmesi</li>
+        </ul>
+
+        <h2>4. Hukuki sebepler</h2>
+        <p>
+          Kişisel verileriniz, Kanun’un 5. maddesinde yer alan aşağıdaki hukuki sebeplere
+          dayanılarak işlenmektedir:
+        </p>
+        <ul>
+          <li>Açık rızanızın bulunması</li>
+          <li>Bir sözleşmenin kurulması veya ifasıyla doğrudan doğruya ilgili olması</li>
+          <li>Veri sorumlusunun hukuki yükümlülüğünü yerine getirmesi</li>
+          <li>
+            İlgili kişinin temel hak ve özgürlüklerine zarar vermemek kaydıyla veri sorumlusunun
+            meşru menfaatleri
+          </li>
+        </ul>
+
+        <h2>5. Kişisel verilerin aktarılması</h2>
+        <p>
+          Kişisel verileriniz, yukarıda belirtilen amaçlar dışında üçüncü kişilerle paylaşılmaz.
+          Yalnızca kanunen yetkili kamu kurum ve kuruluşlarına, hukuki yükümlülük kapsamında ve
+          talep edilmesi hâlinde aktarım yapılabilir.
+        </p>
+        <p>
+          WhatsApp üzerinden iletişime geçmeniz hâlinde, mesajlaşma ilgili uygulamanın kendi
+          gizlilik politikası ve koşulları kapsamında gerçekleşir.
+        </p>
+
+        <h2>6. Toplama yöntemi</h2>
+        <p>
+          Kişisel verileriniz; telefon görüşmesi, WhatsApp mesajı, e-posta veya kliniğe
+          başvurunuz sırasında, kısmen otomatik ya da otomatik olmayan yollarla toplanmaktadır.
+        </p>
+
+        <h2>7. Saklama süresi</h2>
+        <p>
+          Kişisel verileriniz, işlendikleri amaç için gerekli olan süre boyunca ve ilgili mevzuatta
+          öngörülen asgari süreler kadar saklanır. Sürenin dolmasının ardından verileriniz silinir,
+          yok edilir veya anonim hâle getirilir.
+        </p>
+
+        <h2>8. İlgili kişinin hakları</h2>
+        <p>Kanun’un 11. maddesi uyarınca aşağıdaki haklara sahipsiniz:</p>
+        <ul>
+          <li>Kişisel verilerinizin işlenip işlenmediğini öğrenme</li>
+          <li>İşlenmişse buna ilişkin bilgi talep etme</li>
+          <li>İşlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme</li>
+          <li>Yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme</li>
+          <li>Eksik veya yanlış işlenmişse düzeltilmesini isteme</li>
+          <li>Kanun’da öngörülen şartlar çerçevesinde silinmesini veya yok edilmesini isteme</li>
+          <li>Düzeltme, silme ve yok etme işlemlerinin aktarıldığı üçüncü kişilere bildirilmesini isteme</li>
+          <li>
+            Münhasıran otomatik sistemler ile analiz edilmesi suretiyle aleyhinize bir sonucun
+            ortaya çıkmasına itiraz etme
+          </li>
+          <li>Kanuna aykırı işlenmesi sebebiyle zarara uğramanız hâlinde zararın giderilmesini talep etme</li>
+        </ul>
+
+        <h2>9. Başvuru</h2>
+        <p>
+          Haklarınıza ilişkin taleplerinizi, kimliğinizi tevsik edici bilgilerle birlikte
+          {' '}{site.address} adresine yazılı olarak veya
+          {' '}{site.email} adresine e-posta yoluyla iletebilirsiniz. Başvurularınız, Kanun’da
+          öngörülen süre içinde sonuçlandırılır.
+        </p>
+
+        <aside class="note">
+          <p class="note__title">Not</p>
+          <p>
+            Bu metin genel bilgilendirme amacıyla hazırlanmıştır. Unvan, adres ve iletişim
+            bilgilerinin güncel ve doğru olarak doldurulması gerekir.
+          </p>
+        </aside>
+
+        <p style="margin-top:2rem">
+          <a class="arrow-link" href="/cerez-politikasi/">
+            Çerez Politikası
+            <Icon name="arrowRight" size={17} />
+          </a>
+        </p>
+      </article>
+    </div>
+  </section>
+</Layout>

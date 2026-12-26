@@ -1,15 +1,18 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
-import ContactStrip from '../components/ContactStrip.astro';
-import MediaSlot from '../components/MediaSlot.astro';
+import { Picture } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Label from '../components/Label.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Figure from '../components/Figure.astro';
 import Icon from '../components/Icon.astro';
-import { site } from '../data/site';
+import ContactSection from '../components/ContactSection.astro';
+import { img } from '../images';
+import { site, isPlaceholder } from '../data/site';
 import { breadcrumbSchema } from '../data/schema';
 
 const title = 'Hakkında – Podolog Ali Kadir Memişoğlu | Eskişehir';
 const description =
-  'Eskişehir’de podolojik bakım sunan Podolog Ali Kadir Memişoğlu ve çalışma yaklaşımı; hijyen, sterilizasyon ve kişiye özel değerlendirme hakkında bilgi.';
+  'Eskişehir Ayak Sağlığı Merkezi ve Podolog Ali Kadir Memişoğlu’nun çalışma yaklaşımı: değerlendirme, hijyen ve sterilizasyon standartları, bilgilendirme ve yönlendirme.';
 
 const schemas = [
   breadcrumbSchema([
@@ -18,126 +21,230 @@ const schemas = [
   ]),
 ];
 
-const approach = [
+const bio = [
+  { label: 'Unvan', value: `${site.role}` },
+  { label: 'Eğitim', value: site.bioEducation },
+  { label: 'Mesleki geçmiş', value: site.bioExperience },
+  { label: 'Üyelikler', value: site.bioMemberships },
+];
+
+const values = [
   {
-    icon: 'clipboard',
-    title: 'Dinleme ve değerlendirme',
-    text: 'Randevu, şikâyetin dinlenmesi ve ayak yapısının gözden geçirilmesi için yeterli zaman ayrılacak şekilde planlanır.',
+    title: 'Önce değerlendirme',
+    text: 'Hiçbir uygulama, ayağın durumu görülmeden başlamaz. Tırnak yapısı, deri, basınç noktaları ve günlük alışkanlıklar birlikte gözden geçirilir.',
   },
   {
-    icon: 'shield',
-    title: 'Hijyen önceliği',
-    text: 'Uygulamalarda tek kullanımlık malzemeler ve sterilizasyon sürecinden geçirilmiş aletler kullanılır.',
+    title: 'Sınırları bilmek',
+    text: 'Podoloji tanı koymaz, tedavi uygulamaz. Hekim görüşü gerektiren bir bulgu fark edildiğinde işlem yapılmaz ve yönlendirme yapılır.',
   },
   {
-    icon: 'info',
-    title: 'Sade bilgilendirme',
-    text: 'Yapılan uygulama ve günlük bakım önerileri, anlaşılır bir dille aktarılır.',
+    title: 'Anlaşılır bilgilendirme',
+    text: 'Yapılan uygulama, nedeni ve sonrasında dikkat edilmesi gerekenler sade bir dille anlatılır. Soru sormak için acele etmenize gerek yoktur.',
   },
   {
-    icon: 'alert',
-    title: 'Gerektiğinde yönlendirme',
-    text: 'Hekim değerlendirmesi gerektiren bulgularda işlem yapılmaz; ilgili uzmana başvurmanız önerilir.',
+    title: 'Zaman ayırmak',
+    text: 'Randevular, kişiye yeterli zaman kalacak ve uygulama alanı arada hazırlanabilecek biçimde planlanır.',
   },
 ];
 
 const hygiene = [
-  'Eldiven, maske ve tek kullanımlık başlık gibi malzemeler her kişi için yenilenir.',
-  'Tekrar kullanılan aletler, her uygulamadan önce temizlik ve sterilizasyon sürecinden geçirilir.',
+  'Eldiven, maske ve tek kullanımlık törpü başlığı gibi malzemeler her kişi için yenilenir.',
+  'Tekrar kullanılan aletler önce temizlenir, ardından sterilizasyon sürecinden geçirilir.',
+  'Sterilize edilen aletler kullanım anına kadar kapalı ortamda saklanır.',
   'Çalışma yüzeyleri ve cihazların dış yüzeyleri randevular arasında dezenfekte edilir.',
   'Uygulama sırasında ortaya çıkan tozun ortama yayılmasını azaltmaya yönelik önlemler alınır.',
   'Randevular, kişiler arasında yeterli zaman kalacak şekilde planlanır.',
 ];
+
+const hasPortrait = !isPlaceholder(site.portrait);
 ---
 
-<BaseLayout title={title} description={description} path="/hakkinda/" schemas={schemas}>
-  <Breadcrumbs items={[{ label: 'Ana Sayfa', href: '/' }, { label: 'Hakkında' }]} />
-
-  <div class="page-head">
-    <div class="wrap">
-      <span class="eyebrow">Hakkında</span>
-      <h1>Podolog {site.personName}</h1>
-      <p>
-        {site.city}’de ayak ve tırnak sağlığına yönelik podolojik bakım ve bilgilendirme.
-      </p>
+<Layout title={title} description={description} path="/hakkinda/" schemas={schemas} overHero>
+  <section class="phero">
+    <div class="phero__media">
+      <Picture
+        src={img('heroClinic')}
+        formats={['avif', 'webp']}
+        alt="Sade ve aydınlık bir uygulama odası; hazırlanmış bakım koltuğu ve çalışma masası."
+        widths={[640, 1024, 1600, 2000]}
+        sizes="100vw"
+        loading="eager"
+        decoding="sync"
+        fetchpriority="high"
+      />
     </div>
-  </div>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="hero__grid">
-        <div class="prose">
-          <p>
-            Podolog {site.personName}, {site.city}’de ayak ve tırnak sağlığına yönelik podolojik
-            bakım uygulamaları yapmaktadır. Çalışmalarında kişiye özel değerlendirme, hijyen
-            kurallarına uygun uygulama ve anlaşılır bir bilgilendirme yaklaşımını esas alır.
-          </p>
-          <p>
-            Her ayağın yapısı, alışkanlıkları ve ihtiyacı farklıdır. Bu nedenle randevularda
-            öncelikle şikâyet dinlenir; tırnak yapısı, cilt durumu ve ayakkabı alışkanlıkları
-            birlikte gözden geçirilir. Uygulanacak bakım ve sonrasında dikkat edilmesi gerekenler
-            adım adım anlatılır.
-          </p>
-          <p>
-            Podoloji; tıbbi tanı koyma ve tedavi uygulama alanı değildir. Değerlendirme sırasında
-            hekim görüşü gerektiren bir bulgu fark edildiğinde işlem yapılmaz ve ilgili uzmana
-            yönlendirme yapılır.
-          </p>
-        </div>
-
-        <div class="hero__media">
-          <MediaSlot src={site.aboutImage} alt="" />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--soft" aria-labelledby="calisma-yaklasimi">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="calisma-yaklasimi">Çalışma yaklaşımı</h2>
-      </div>
-      <div class="grid grid--4">
-        {
-          approach.map((item) => (
-            <article class="card">
-              <span class="card__icon"><Icon name={item.icon} size={23} /></span>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </article>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="hijyen">
-    <div class="wrap wrap--narrow prose">
-      <h2 id="hijyen">Hijyen ve sterilizasyon</h2>
-      <p>
-        Ayak bakımında kullanılan aletlerin hijyeni, uygulamanın en önemli parçalarından biridir.
-        Bu nedenle çalışma düzeni aşağıdaki esaslara göre kurulur:
-      </p>
-      <ul class="ticklist">
-        {hygiene.map((item) => <li>{item}</li>)}
-      </ul>
-
-      <div class="notice">
-        <p>
-          Bu sitede hasta yorumlarına, öncesi–sonrası görsellerine, fiyat bilgisine ve sonuç vaadi
-          içeren ifadelere yer verilmemektedir. İçerikler yalnızca genel bilgilendirme amaçlıdır
-          ve tanı ya da tedavi yerine geçmez.
+    <div class="phero__scrim" aria-hidden="true"></div>
+    <div class="phero__inner">
+      <div class="shell shell--wide">
+        <Crumbs items={[{ label: 'Ana Sayfa', href: '/' }, { label: 'Hakkında' }]} />
+        <Label num="03" text="Hakkında" />
+        <h1>Podolog {site.personName}</h1>
+        <p class="phero__lede">
+          {site.city}’de ayak ve tırnak sağlığına yönelik podolojik bakım ve bilgilendirme.
         </p>
       </div>
     </div>
   </section>
 
-  <section class="section section--tight">
-    <div class="wrap">
-      <ContactStrip
-        title="Randevu oluşturmak için"
-        text="Telefonla arayabilir ya da WhatsApp üzerinden yazarak uygun bir saat belirleyebilirsiniz."
-      />
+  <section class="band">
+    <div class="shell shell--wide">
+      <div class="g12">
+        <div class="c-7" data-reveal>
+          <p class="serif-lede" style="max-width:26ch">
+            Ayakla ilgili çoğu şikâyet, bir anda ortaya çıkmaz. Yavaşça birikir.
+          </p>
+          <div class="measure" style="margin-top:1.75rem">
+            <p>
+              Eskişehir Ayak Sağlığı Merkezi, ayak ve tırnak sağlığına yönelik podolojik bakım
+              uygulamaları için kurulmuştur. Burada yapılan işin merkezinde, bir şikâyeti geçici
+              olarak gidermekten çok onu ortaya çıkaran koşulları anlamak vardır.
+            </p>
+            <p>
+              Podolog {site.personName}, randevularda önce şikâyeti dinler; ardından tırnak
+              yapısını, derinin durumunu, basıncın hangi bölgede toplandığını ve ayakkabı
+              alışkanlıklarını birlikte değerlendirir. Uygulanacak bakım ve sonrasında dikkat
+              edilmesi gerekenler adım adım anlatılır.
+            </p>
+            <p>
+              Podoloji; tıbbi tanı koyma ve tedavi uygulama alanı değildir. Değerlendirme
+              sırasında hekim görüşü gerektiren bir bulgu fark edildiğinde işlem yapılmaz ve
+              ilgili uzmana yönlendirme yapılır. Diyabet, dolaşım bozukluğu gibi durumlarda bakım,
+              hekim takibiyle birlikte ve temkinli biçimde planlanır.
+            </p>
+          </div>
+        </div>
+
+        <div class="c-4 start-9" data-reveal style="--reveal-delay:100ms">
+          <dl class="deflist">
+            {
+              bio.map((item) => (
+                <div class="deflist__item">
+                  <dt style="font-family:var(--sans);font-size:var(--step--2);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)">
+                    {item.label}
+                  </dt>
+                  <dd style="font-family:var(--serif);font-size:var(--step-1);color:var(--ink);margin-top:.35rem">
+                    {item.value}
+                  </dd>
+                </div>
+              ))
+            }
+          </dl>
+          <p class="small muted" style="margin-top:1rem">
+            Yukarıdaki alanlar, doğrulanmış bilgilerle doldurulmak üzere bırakılmıştır.
+          </p>
+        </div>
+      </div>
     </div>
   </section>
-</BaseLayout>
+
+  <section class="band band--paper">
+    <div class="shell shell--wide">
+      <div class="split split--flip">
+        <div class="split__media" data-reveal>
+          {
+            hasPortrait ? (
+              <figure class="figure figure--portrait">
+                <div class="figure__frame">
+                  <img src={site.portrait} alt={`Podolog ${site.personName}`} loading="lazy" />
+                </div>
+              </figure>
+            ) : (
+              <Figure
+                image="consultation"
+                alt="Beyaz önlüklü bir sağlık çalışanı, elindeki forma not alıyor."
+                ratio="portrait"
+                sizes="(min-width: 900px) 52vw, 100vw"
+                widths={[480, 768, 1100]}
+              />
+            )
+          }
+        </div>
+        <div class="split__body" data-reveal style="--reveal-delay:100ms">
+          <Label num="→" text="Yaklaşım" rule={false} />
+          <h2 style="max-width:14ch">Acele edilmeyen bir randevu</h2>
+          <p class="muted">
+            Bir ayak bakımı randevusunun büyük bölümü aslında konuşmayla geçer: şikâyetin ne zaman
+            başladığı, hangi ayakkabılarla arttığı, daha önce ne denendiği.
+          </p>
+          <p class="muted">
+            Bu bilgiler olmadan yapılan bir uygulama, çoğu zaman aynı şikâyetin kısa süre sonra
+            geri dönmesiyle sonuçlanır.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--forest" aria-labelledby="degerler">
+    <div class="shell shell--wide">
+      <div class="g12">
+        <div class="c-4" data-reveal>
+          <Label num="→" text="Değerler" />
+          <h2 id="degerler" style="max-width:12ch">Çalışmanın dayandığı dört ilke</h2>
+        </div>
+        <div class="c-7 start-6" data-reveal style="--reveal-delay:100ms">
+          <dl class="deflist">
+            {
+              values.map((value) => (
+                <div class="deflist__item">
+                  <dt>{value.title}</dt>
+                  <dd>{value.text}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="hijyen-standartlari">
+    <div class="shell shell--wide">
+      <div class="split">
+        <div class="split__media" data-reveal>
+          <Figure
+            image="instruments"
+            alt="Steril örtü üzerinde düzenli biçimde dizilmiş paslanmaz çelik aletler."
+            ratio="wide"
+            sizes="(min-width: 900px) 56vw, 100vw"
+            widths={[480, 768, 1100, 1400]}
+          />
+        </div>
+        <div class="split__body" data-reveal style="--reveal-delay:100ms">
+          <Label num="→" text="Hijyen" rule={false} />
+          <h2 id="hijyen-standartlari" style="max-width:14ch">Hijyen standartları</h2>
+          <p class="muted">
+            Ayak bakımında kullanılan aletlerin hijyeni, uygulamanın ayrılmaz bir parçasıdır.
+          </p>
+        </div>
+      </div>
+
+      <div class="g12" style="margin-top:clamp(2.5rem,5vw,3.5rem)">
+        <div class="c-8 start-5" data-reveal>
+          <ul class="prose" style="max-width:none">
+            {hygiene.map((item) => <li>{item}</li>)}
+          </ul>
+
+          <aside class="note" style="margin-top:2rem">
+            <p class="note__title">Bu sitede neden yorum ve görsel yok?</p>
+            <p>
+              Sağlık alanındaki tanıtım kuralları gereği bu sitede hasta yorumlarına,
+              öncesi–sonrası görsellerine, fiyat bilgisine ve sonuç vaadi içeren ifadelere yer
+              verilmez. İçerikler yalnızca genel bilgilendirme amaçlıdır ve tanı ya da tedavi
+              yerine geçmez.
+            </p>
+          </aside>
+
+          <p style="margin-top:2rem">
+            <a class="arrow-link" href="/hizmetler/">
+              Hizmetleri inceleyin
+              <Icon name="arrowRight" size={17} />
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ContactSection />
+</Layout>

@@ -1,0 +1,167 @@
+---
+import { Picture } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import Label from '../../components/Label.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Toc from '../../components/Toc.astro';
+import Blocks from '../../components/Blocks.astro';
+import Accordion from '../../components/Accordion.astro';
+import Icon from '../../components/Icon.astro';
+import ContactSection from '../../components/ContactSection.astro';
+import { img, STOCK_NOTE } from '../../images';
+import { services, servicePath, serviceNumber, serviceBySlug } from '../../content/services';
+import { breadcrumbSchema, faqSchema } from '../../data/schema';
+
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { slug: service.slug } }));
+}
+
+const { slug } = Astro.params;
+const service = serviceBySlug(slug!)!;
+const path = servicePath(service.slug);
+const num = serviceNumber(service.slug);
+
+const related = service.related
+  .map((item) => serviceBySlug(item))
+  .filter((item): item is NonNullable<typeof item> => Boolean(item));
+
+const tocItems = [
+  ...service.sections.map((section) => ({ id: section.id, title: section.title })),
+  { id: 'sss', title: 'Sık sorulan sorular' },
+];
+
+const schemas = [
+  breadcrumbSchema([
+    { label: 'Ana Sayfa', path: '/' },
+    { label: 'Hizmetler', path: '/hizmetler/' },
+    { label: service.title, path },
+  ]),
+  faqSchema(service.faq),
+];
+---
+
+<Layout
+  title={service.metaTitle}
+  description={service.metaDescription}
+  path={path}
+  schemas={schemas}
+  overHero
+>
+  <section class="phero">
+    <div class="phero__media">
+      <Picture
+        src={img(service.image)}
+        formats={['avif', 'webp']}
+        alt={service.imageAlt}
+        widths={[640, 1024, 1600, 2000]}
+        sizes="100vw"
+        loading="eager"
+        decoding="sync"
+        fetchpriority="high"
+      />
+    </div>
+    <div class="phero__scrim" aria-hidden="true"></div>
+    <div class="phero__inner">
+      <div class="shell shell--wide">
+        <Crumbs
+          items={[
+            { label: 'Ana Sayfa', href: '/' },
+            { label: 'Hizmetler', href: '/hizmetler/' },
+            { label: service.title },
+          ]}
+        />
+        <Label num={num} text="Hizmet" />
+        <h1>{service.heading}</h1>
+        <p class="phero__lede">{service.lead}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="shell shell--wide">
+      <div class="g12">
+        <div class="c-3">
+          <Toc items={tocItems} />
+        </div>
+
+        <div class="c-8 start-5">
+          <article class="prose">
+            {
+              service.sections.map((section) => (
+                <section id={section.id} data-reveal>
+                  <h2>{section.title}</h2>
+                  <Blocks blocks={section.blocks} />
+                </section>
+              ))
+            }
+          </article>
+
+          <section id="sss" class="faq-block" data-reveal style="max-width:var(--maxw-text)">
+            <h2 style="font-size:var(--step-3);margin-bottom:1.25rem">Sık sorulan sorular</h2>
+            <Accordion items={service.faq} />
+          </section>
+
+          <aside class="note" data-reveal style="max-width:var(--maxw-text);margin-top:2.5rem">
+            <p class="note__title">Yasal bilgilendirme</p>
+            <p>
+              Bu sayfadaki bilgiler genel bilgilendirme amaçlıdır ve tanı ya da tedavi yerine
+              geçmez. Podolojik bakım tıbbi bir tedavi yöntemi değildir. Şikâyetlerinizin nedeni
+              ve uygulanacak yöntem kişiye göre değerlendirilir.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--sand" aria-labelledby="ilgili">
+    <div class="shell shell--wide">
+      <div class="g12" style="margin-bottom:2rem">
+        <div class="c-6" data-reveal>
+          <Label num="→" text="İlgili hizmetler" />
+          <h2 id="ilgili" style="max-width:14ch">Bunlar da ilginizi çekebilir</h2>
+        </div>
+      </div>
+
+      <div class="rows" data-reveal>
+        {
+          related.map((item) => (
+            <article class="row">
+              <span class="row__num">{serviceNumber(item.slug)}</span>
+              <div class="row__body">
+                <h3 class="row__title">
+                  <a href={servicePath(item.slug)}>{item.title}</a>
+                </h3>
+                <p class="row__desc">{item.summary}</p>
+              </div>
+              <span class="row__thumb">
+                <Picture
+                  src={img(item.image)}
+                  formats={['avif', 'webp']}
+                  alt=""
+                  widths={[160, 240]}
+                  sizes="112px"
+                  loading="lazy"
+                />
+              </span>
+              <span class="row__go" aria-hidden="true">
+                <Icon name="arrowRight" size={18} />
+              </span>
+            </article>
+          ))
+        }
+      </div>
+
+      <p class="small muted" style="margin-top:1.25rem">{STOCK_NOTE}</p>
+
+      <p style="margin-top:1.5rem">
+        <a class="arrow-link" href="/hizmetler/">
+          Tüm hizmetler
+          <Icon name="arrowRight" size={17} />
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <ContactSection />
+</Layout>

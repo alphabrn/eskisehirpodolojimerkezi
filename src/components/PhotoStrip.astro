@@ -1,0 +1,67 @@
+---
+import { Picture } from 'astro:assets';
+import Label from './Label.astro';
+import Icon from './Icon.astro';
+import { img, STOCK_NOTE } from '../images';
+import { site, isPlaceholder } from '../data/site';
+
+const tiles = [
+  { key: 'reception', alt: 'Sakin bir bekleme alanı köşesi: iki koltuk ve yeşil bir bitki.' },
+  { key: 'towelSoak', alt: 'Ayak bakımı için hazırlanmış leğen ve havlu.' },
+  { key: 'footwear', alt: 'Ahşap bir masa üzerinde duran deri ayakkabılar.' },
+  { key: 'cream', alt: 'Cilde nemlendirici krem uygulanırken çekilmiş yakın plan.' },
+  { key: 'walking', alt: 'Parlak bir zeminde yürüyen iki kişinin çıplak ayakları.' },
+  { key: 'texture', alt: 'Doğal keten kumaşın yakın plan dokusu.' },
+];
+
+const linked = !isPlaceholder(site.instagram);
+---
+
+<section class="band band--tight" aria-labelledby="fotograflar">
+  <div class="shell shell--wide">
+    <div class="g12" style="margin-bottom:2rem">
+      <div class="c-6" data-reveal>
+        <Label num="08" text="Galeri" />
+        <h2 id="fotograflar" style="max-width:14ch">Klinikten ve bakımdan</h2>
+      </div>
+      <div class="c-4 start-9" data-reveal style="--reveal-delay:100ms">
+        <p class="muted small">
+          Güncel paylaşımlar için Instagram hesabını takip edebilirsiniz.
+        </p>
+        {
+          linked ? (
+            <p style="margin-top:.75rem">
+              <a class="arrow-link" href={site.instagram} target="_blank" rel="noopener">
+                <Icon name="instagram" size={17} />
+                Instagram’da takip et
+              </a>
+            </p>
+          ) : (
+            <p class="muted small" style="margin-top:.75rem">{site.instagram}</p>
+          )
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="strip" data-reveal tabindex="0" role="region" aria-label="Klinik ve bakım fotoğrafları">
+    {
+      tiles.map((tile) => (
+        <figure class="strip__item">
+          <Picture
+            src={img(tile.key)}
+            formats={['avif', 'webp']}
+            alt={tile.alt}
+            widths={[300, 480, 640]}
+            sizes="(min-width: 900px) 20vw, 60vw"
+            loading="lazy"
+          />
+        </figure>
+      ))
+    }
+  </div>
+
+  <div class="shell shell--wide">
+    <p class="small muted" style="margin-top:1rem">{STOCK_NOTE}</p>
+  </div>
+</section>

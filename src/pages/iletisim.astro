@@ -1,20 +1,25 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { Picture } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Label from '../components/Label.astro';
+import Crumbs from '../components/Crumbs.astro';
 import Icon from '../components/Icon.astro';
+import MapFrame from '../components/MapFrame.astro';
+import AppointmentForm from '../components/AppointmentForm.astro';
+import { img } from '../images';
 import {
   site,
   telHref,
   whatsappHref,
-  mapsHref,
   isPlaceholder,
-  hoursLines,
+  hoursRows,
+  mapsHref,
 } from '../data/site';
 import { breadcrumbSchema } from '../data/schema';
 
-const title = 'İletişim – Eskişehir Podolog Ali Kadir Memişoğlu';
+const title = 'İletişim ve Randevu – Eskişehir Podolog Ali Kadir Memişoğlu';
 const description =
-  'Eskişehir Ayak Sağlığı Merkezi iletişim bilgileri: telefon, WhatsApp, adres, çalışma saatleri ve harita. Randevu için iletişime geçebilirsiniz.';
+  'Eskişehir Ayak Sağlığı Merkezi iletişim bilgileri: telefon, WhatsApp, adres, çalışma saatleri, harita ve randevu talep formu.';
 
 const schemas = [
   breadcrumbSchema([
@@ -23,161 +28,174 @@ const schemas = [
   ]),
 ];
 
-const hours = hoursLines();
-const hasMap = !isPlaceholder(site.mapEmbed);
+const rows = hoursRows();
 ---
 
-<BaseLayout title={title} description={description} path="/iletisim/" schemas={schemas}>
-  <Breadcrumbs items={[{ label: 'Ana Sayfa', href: '/' }, { label: 'İletişim' }]} />
-
-  <div class="page-head">
-    <div class="wrap">
-      <span class="eyebrow">İletişim</span>
-      <h1>Bize ulaşın</h1>
-      <p>
-        Randevu oluşturmak veya bilgi almak için telefonla arayabilir ya da WhatsApp üzerinden
-        yazabilirsiniz.
-      </p>
+<Layout title={title} description={description} path="/iletisim/" schemas={schemas} overHero>
+  <section class="phero">
+    <div class="phero__media">
+      <Picture
+        src={img('reception')}
+        formats={['avif', 'webp']}
+        alt="Sakin bir bekleme alanı: iki koltuk, yeşil bir bitki ve geniş bir pencere."
+        widths={[640, 1024, 1600, 2000]}
+        sizes="100vw"
+        loading="eager"
+        decoding="sync"
+        fetchpriority="high"
+      />
     </div>
-  </div>
+    <div class="phero__scrim" aria-hidden="true"></div>
+    <div class="phero__inner">
+      <div class="shell shell--wide">
+        <Crumbs items={[{ label: 'Ana Sayfa', href: '/' }, { label: 'İletişim' }]} />
+        <Label num="05" text="İletişim" />
+        <h1>Randevu oluşturun</h1>
+        <p class="phero__lede">
+          Telefonla arayabilir, WhatsApp üzerinden yazabilir ya da aşağıdaki formu doldurarak
+          randevu talebinizi iletebilirsiniz.
+        </p>
+      </div>
+    </div>
+  </section>
 
-  <section class="section" aria-labelledby="iletisim-bilgileri">
-    <div class="wrap">
-      <h2 id="iletisim-bilgileri" class="visually-hidden">İletişim bilgileri</h2>
+  <section class="band">
+    <div class="shell shell--wide">
+      <div class="g12">
+        <div class="c-5" data-reveal>
+          <Label num="→" text="Bilgiler" />
+          <h2 style="max-width:12ch">Bize ulaşın</h2>
 
-      <div class="grid grid--2">
-        <div class="card">
-          <h3>İletişim bilgileri</h3>
-          <ul class="info-list" style="margin-top:1rem">
-            <li>
-              <span class="info-list__icon"><Icon name="phone" size={20} /></span>
-              <span>
-                <span class="info-list__label">Telefon</span>
-                <span class="info-list__value"><a href={telHref}>{site.phone}</a></span>
-              </span>
-            </li>
-            <li>
-              <span class="info-list__icon"><Icon name="whatsapp" size={19} /></span>
-              <span>
-                <span class="info-list__label">WhatsApp</span>
-                <span class="info-list__value">
-                  <a href={whatsappHref} target="_blank" rel="noopener">{site.whatsapp}</a>
-                </span>
-              </span>
-            </li>
-            <li>
-              <span class="info-list__icon"><Icon name="mapPin" size={20} /></span>
-              <span>
-                <span class="info-list__label">Adres</span>
-                <span class="info-list__value">{site.address}</span>
-                {
-                  mapsHref && (
-                    <a class="card__more" href={mapsHref} target="_blank" rel="noopener">
-                      Google Haritalar’da aç
-                      <Icon name="arrowRight" size={16} />
-                    </a>
-                  )
-                }
-              </span>
-            </li>
-            <li>
-              <span class="info-list__icon"><Icon name="instagram" size={20} /></span>
-              <span>
-                <span class="info-list__label">Instagram</span>
-                <span class="info-list__value">
-                  {
-                    isPlaceholder(site.instagram) ? (
-                      site.instagram
-                    ) : (
-                      <a href={site.instagram} target="_blank" rel="noopener">
-                        Instagram sayfası
-                      </a>
-                    )
-                  }
-                </span>
-              </span>
-            </li>
-          </ul>
-
-          <div class="btn-row" style="margin-top:1.5rem">
-            <a class="btn btn--primary" href={telHref}>
-              <Icon name="phone" size={19} />
+          <div class="btn-group" style="margin:1.75rem 0 2.5rem">
+            <a class="btn btn--solid" href={telHref}>
+              <Icon name="phone" size={17} />
               Ara
             </a>
-            <a class="btn btn--wa" href={whatsappHref} target="_blank" rel="noopener">
-              <Icon name="whatsapp" size={18} />
+            <a class="btn btn--line" href={whatsappHref} target="_blank" rel="noopener">
+              <Icon name="whatsapp" size={17} />
               WhatsApp
             </a>
           </div>
+
+          <dl class="deflist">
+            <div class="deflist__item">
+              <dt style="font-family:var(--sans);font-size:var(--step--2);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)">Telefon</dt>
+              <dd style="font-family:var(--serif);font-size:var(--step-1);color:var(--ink);margin-top:.35rem">
+                <a class="ulink" href={telHref}>{site.phone}</a>
+              </dd>
+            </div>
+            <div class="deflist__item">
+              <dt style="font-family:var(--sans);font-size:var(--step--2);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)">WhatsApp</dt>
+              <dd style="font-family:var(--serif);font-size:var(--step-1);color:var(--ink);margin-top:.35rem">
+                <a class="ulink" href={whatsappHref} target="_blank" rel="noopener">{site.whatsapp}</a>
+              </dd>
+            </div>
+            <div class="deflist__item">
+              <dt style="font-family:var(--sans);font-size:var(--step--2);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)">Adres</dt>
+              <dd style="font-family:var(--serif);font-size:var(--step-1);color:var(--ink);margin-top:.35rem">{site.address}</dd>
+            </div>
+            <div class="deflist__item">
+              <dt style="font-family:var(--sans);font-size:var(--step--2);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)">E-posta</dt>
+              <dd style="font-family:var(--serif);font-size:var(--step-1);color:var(--ink);margin-top:.35rem">
+                {
+                  isPlaceholder(site.email) ? (
+                    site.email
+                  ) : (
+                    <a class="ulink" href={`mailto:${site.email}`}>{site.email}</a>
+                  )
+                }
+              </dd>
+            </div>
+            <div class="deflist__item">
+              <dt style="font-family:var(--sans);font-size:var(--step--2);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)">Instagram</dt>
+              <dd style="font-family:var(--serif);font-size:var(--step-1);color:var(--ink);margin-top:.35rem">
+                {
+                  isPlaceholder(site.instagram) ? (
+                    site.instagram
+                  ) : (
+                    <a class="ulink" href={site.instagram} target="_blank" rel="noopener">
+                      Instagram sayfası
+                    </a>
+                  )
+                }
+              </dd>
+            </div>
+          </dl>
         </div>
 
-        <div class="card">
-          <h3>Çalışma saatleri</h3>
-          <ul class="hours-list" style="margin-top:1rem">
+        <div class="c-6 start-7" data-reveal style="--reveal-delay:100ms">
+          <h2 style="font-size:var(--step-2)">Çalışma saatleri</h2>
+          <ul class="hours" style="margin-top:1.25rem">
             {
-              hours.map((line) => {
-                const parts = line.split(':');
-                const hasLabel = parts.length > 1;
-                return (
-                  <li>
-                    {hasLabel ? (
-                      <>
-                        <b>{parts[0].trim()}</b>
-                        <span>{parts.slice(1).join(':').trim()}</span>
-                      </>
-                    ) : (
-                      <span>{line}</span>
-                    )}
-                  </li>
-                );
-              })
+              rows.map((row) => (
+                <li>
+                  <b>{row.label}</b>
+                  <span>{row.value}</span>
+                </li>
+              ))
             }
           </ul>
 
-          <p class="small muted" style="margin-top:1rem">
-            Randevu ile çalışılmaktadır. Gelmeden önce telefonla ya da WhatsApp üzerinden saat
-            teyidi almanız önerilir.
-          </p>
+          <h3 style="font-family:var(--sans);font-size:var(--step--2);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin:2.5rem 0 .75rem">
+            Ulaşım ve otopark
+          </h3>
+          <p class="muted">{site.directions}</p>
 
-          <div class="notice" style="margin-top:1.25rem">
-            <p class="small">
-              Acil bir sağlık sorunu yaşadığınızı düşünüyorsanız lütfen en yakın sağlık kuruluşuna
-              başvurun.
+          {
+            mapsHref && (
+              <p style="margin-top:1rem">
+                <a class="arrow-link" href={mapsHref} target="_blank" rel="noopener">
+                  Google Haritalar’da aç
+                  <Icon name="arrowRight" size={16} />
+                </a>
+              </p>
+            )
+          }
+
+          <aside class="note note--warn" style="margin-top:2rem">
+            <p class="note__title">Acil durumlar</p>
+            <p>
+              Acil bir sağlık sorunu yaşadığınızı düşünüyorsanız lütfen en yakın sağlık
+              kuruluşuna başvurun ya da 112’yi arayın.
             </p>
-          </div>
+          </aside>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section section--soft" aria-labelledby="harita-baslik">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="harita-baslik">Konum</h2>
-        <p>{site.address}</p>
-      </div>
-
-      <div class="map" id="harita">
-        {
-          hasMap ? (
-            <iframe
-              src={site.mapEmbed}
-              title={`${site.clinicName} konumu`}
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-            />
-          ) : (
-            <div class="map__placeholder">
-              <div>
-                <Icon name="mapPin" size={32} />
-                <p>
-                  Harita, Google Haritalar yerleştirme adresi eklendiğinde burada görünecektir.
-                </p>
-              </div>
-            </div>
-          )
-        }
+  <section class="band band--paper" aria-labelledby="randevu">
+    <div class="shell shell--wide">
+      <div class="g12">
+        <div class="c-4" data-reveal>
+          <Label num="→" text="Randevu talebi" />
+          <h2 id="randevu" style="max-width:13ch">Formu doldurun, WhatsApp’tan gönderin</h2>
+          <p class="muted small" style="margin-top:1rem">
+            Form bir sunucuya gönderilmez. Doldurduğunuz bilgilerden hazır bir mesaj oluşturulur
+            ve WhatsApp uygulamanızda açılır; göndermeden önce mesajı düzenleyebilirsiniz.
+          </p>
+        </div>
+        <div class="c-7 start-6" data-reveal style="--reveal-delay:100ms">
+          <AppointmentForm />
+        </div>
       </div>
     </div>
   </section>
-</BaseLayout>
+
+  <section class="band band--tight" aria-labelledby="konum">
+    <div class="shell shell--wide">
+      <div class="g12" style="margin-bottom:1.5rem">
+        <div class="c-6" data-reveal>
+          <Label num="→" text="Konum" />
+          <h2 id="konum" style="max-width:14ch">{site.city} merkez</h2>
+        </div>
+        <div class="c-5 start-8" data-reveal style="--reveal-delay:100ms">
+          <p class="muted">{site.address}</p>
+        </div>
+      </div>
+      <div data-reveal>
+        <MapFrame wide />
+      </div>
+    </div>
+  </section>
+</Layout>

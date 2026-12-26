@@ -1,14 +1,18 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import ServiceCard from '../../components/ServiceCard.astro';
-import ContactStrip from '../../components/ContactStrip.astro';
-import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import { services } from '../../data/services';
+import { Picture } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import Label from '../../components/Label.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Icon from '../../components/Icon.astro';
+import Figure from '../../components/Figure.astro';
+import ContactSection from '../../components/ContactSection.astro';
+import { img, STOCK_NOTE } from '../../images';
+import { services, servicePath, serviceNumber } from '../../content/services';
 import { breadcrumbSchema } from '../../data/schema';
 
 const title = 'Hizmetler – Eskişehir Podolog Ali Kadir Memişoğlu';
 const description =
-  'Eskişehir’de batık tırnak, nasır, tırnak mantarı, diyabetik ayak bakımı ve medikal ayak bakımı başlıklarında podolojik bakım hakkında bilgilendirme.';
+  'Eskişehir’de batık tırnak, nasır, tırnak mantarı, diyabetik ayak, medikal ayak bakımı, topuk çatlakları, tırnak teli ve siğil değerlendirmesi hakkında bilgilendirme.';
 
 const schemas = [
   breadcrumbSchema([
@@ -18,41 +22,122 @@ const schemas = [
 ];
 ---
 
-<BaseLayout title={title} description={description} path="/hizmetler/" schemas={schemas}>
-  <Breadcrumbs items={[{ label: 'Ana Sayfa', href: '/' }, { label: 'Hizmetler' }]} />
-
-  <div class="page-head">
-    <div class="wrap">
-      <span class="eyebrow">Podolojik Bakım</span>
-      <h1>Hizmetler</h1>
-      <p>
-        Ayak ve tırnak sağlığıyla ilgili sık karşılaşılan başlıklar. Aşağıdaki sayfalar
-        bilgilendirme amaçlıdır; uygulanacak bakım kişiye ve ayağın durumuna göre değerlendirilir.
-      </p>
+<Layout title={title} description={description} path="/hizmetler/" schemas={schemas} overHero>
+  <section class="phero">
+    <div class="phero__media">
+      <Picture
+        src={img('handsCare')}
+        formats={['avif', 'webp']}
+        alt="Eldivenli eller, steril bir aletle ayak tırnağı bakımı yapıyor."
+        widths={[640, 1024, 1600, 2000]}
+        sizes="100vw"
+        loading="eager"
+        decoding="sync"
+        fetchpriority="high"
+      />
     </div>
-  </div>
-
-  <section class="section" aria-labelledby="hizmet-listesi">
-    <div class="wrap">
-      <h2 id="hizmet-listesi" class="visually-hidden">Hizmet listesi</h2>
-      <div class="grid grid--3">
-        {services.map((service) => <ServiceCard service={service} />)}
-      </div>
-
-      <div class="notice" style="margin-top:1.75rem">
-        <p>
-          <strong>Bilgilendirme:</strong> Podoloji; tıbbi tanı koyma ve tedavi uygulama alanı
-          değildir. Enfeksiyon şüphesi, iyileşmeyen yara ya da tıbbi değerlendirme gerektiren
-          bulgularda hekime başvurmanız önerilir. Diyabet ve dolaşım bozukluğu gibi durumlarda
-          bakım, hekim takibiyle birlikte planlanır.
+    <div class="phero__scrim" aria-hidden="true"></div>
+    <div class="phero__inner">
+      <div class="shell shell--wide">
+        <Crumbs items={[{ label: 'Ana Sayfa', href: '/' }, { label: 'Hizmetler' }]} />
+        <Label num="02" text="Hizmetler" />
+        <h1>Ayak ve tırnak sağlığında ele alınan başlıklar</h1>
+        <p class="phero__lede">
+          Dokuz başlık, dokuz ayrı rehber. Her biri; durumun ne olduğunu, neden ortaya çıktığını
+          ve hangi noktada hekime başvurmak gerektiğini anlatır.
         </p>
       </div>
     </div>
   </section>
 
-  <section class="section section--tight">
-    <div class="wrap">
-      <ContactStrip />
+  <section class="band">
+    <div class="shell shell--wide">
+      <div class="g12">
+        <div class="c-6" data-reveal>
+          <p class="serif-lede" style="max-width:22ch">
+            Önce anlamak, sonra uygulamak.
+          </p>
+        </div>
+        <div class="c-5 start-8" data-reveal style="--reveal-delay:100ms">
+          <p>
+            Aşağıdaki sayfalar bilgilendirme amaçlıdır; tanı koymak ya da tedavi önermek için
+            hazırlanmamıştır. Hangi bakımın uygun olduğu, ancak ayağın yerinde değerlendirilmesiyle
+            belirlenebilir.
+          </p>
+          <p>
+            Enfeksiyon düşündüren bulgular, iyileşmeyen yaralar ve tıbbi değerlendirme gerektiren
+            durumlarda ilk adım hekime başvurmaktır.
+          </p>
+        </div>
+      </div>
     </div>
   </section>
-</BaseLayout>
+
+  <section class="band band--paper band--tight" aria-labelledby="liste">
+    <div class="shell shell--wide">
+      <h2 id="liste" class="vh">Hizmet listesi</h2>
+      <div class="rows" data-reveal>
+        {
+          services.map((service) => (
+            <article class="row">
+              <span class="row__num">{serviceNumber(service.slug)}</span>
+              <div class="row__body">
+                <h3 class="row__title">
+                  <a href={servicePath(service.slug)}>{service.title}</a>
+                </h3>
+                <p class="row__desc">{service.summary}</p>
+              </div>
+              <span class="row__thumb">
+                <Picture
+                  src={img(service.image)}
+                  formats={['avif', 'webp']}
+                  alt=""
+                  widths={[160, 240]}
+                  sizes="112px"
+                  loading="lazy"
+                />
+              </span>
+              <span class="row__go" aria-hidden="true">
+                <Icon name="arrowRight" size={18} />
+              </span>
+            </article>
+          ))
+        }
+      </div>
+      <p class="small muted" style="margin-top:1.25rem">{STOCK_NOTE}</p>
+    </div>
+  </section>
+
+  <section class="band band--sand">
+    <div class="shell shell--wide">
+      <div class="g12">
+        <div class="c-5" data-reveal>
+          <Label num="→" text="Sınırlar" />
+          <h2 style="max-width:15ch">Podolojinin kapsamı nerede biter?</h2>
+        </div>
+        <div class="c-6 start-7" data-reveal style="--reveal-delay:100ms">
+          <div class="measure">
+            <p>
+              Podoloji; tanı koyma ve tedavi uygulama alanı değildir. Bir tırnaktaki renk
+              değişikliğinin nedeni, ayak tabanındaki bir oluşumun ne olduğu ya da bir yaranın
+              nasıl ele alınacağı hekim tarafından belirlenir.
+            </p>
+            <p>
+              Değerlendirme sırasında böyle bir bulgu görüldüğünde işlem yapılmaz; durum anlaşılır
+              biçimde aktarılır ve ilgili uzmana yönlendirme yapılır. Bu sınır, bakımın güvenli
+              kalmasını sağlayan temel kuraldır.
+            </p>
+            <p style="margin-top:1.5rem">
+              <a class="arrow-link" href="/hizmetler/ayak-bakimi-onerileri/">
+                Evde uygulanabilecek öneriler
+                <Icon name="arrowRight" size={17} />
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ContactSection />
+</Layout>

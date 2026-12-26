@@ -1,0 +1,90 @@
+---
+import { site, telHref, whatsappHref, isPlaceholder, hoursLines } from '../data/site';
+import { services, servicePath } from '../content/services';
+import { articles, articlePath } from '../content/articles';
+import Icon from './Icon.astro';
+
+const year = new Date().getFullYear();
+const hours = hoursLines();
+---
+
+<footer class="site-foot">
+  <div class="shell shell--wide">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-mark">
+          {site.city}’de ayak ve<br />tırnak sağlığı.
+        </p>
+        <p style="max-width:34ch">
+          Podolojik bakım ve bilgilendirme. Tanı ve tedavi gerektiren durumlarda hekime
+          yönlendirme yapılır.
+        </p>
+        {
+          !isPlaceholder(site.instagram) && (
+            <p style="margin-top:1.25rem">
+              <a class="arrow-link" href={site.instagram} target="_blank" rel="noopener">
+                <Icon name="instagram" size={17} />
+                Instagram
+              </a>
+            </p>
+          )
+        }
+      </div>
+
+      <nav class="foot-col" aria-labelledby="foot-hizmetler">
+        <h2 id="foot-hizmetler">Hizmetler</h2>
+        <ul>
+          {
+            services.slice(0, 6).map((service) => (
+              <li>
+                <a class="ulink" href={servicePath(service.slug)}>{service.title}</a>
+              </li>
+            ))
+          }
+          <li><a class="ulink" href="/hizmetler/">Tüm hizmetler</a></li>
+        </ul>
+      </nav>
+
+      <nav class="foot-col" aria-labelledby="foot-rehber">
+        <h2 id="foot-rehber">Rehber &amp; kurumsal</h2>
+        <ul>
+          {
+            articles.map((article) => (
+              <li>
+                <a class="ulink" href={articlePath(article.slug)}>{article.title}</a>
+              </li>
+            ))
+          }
+          <li><a class="ulink" href="/hakkinda/">Hakkında</a></li>
+          <li><a class="ulink" href="/iletisim/">İletişim</a></li>
+        </ul>
+      </nav>
+
+      <div class="foot-col">
+        <h2>İletişim</h2>
+        <ul>
+          <li><a class="ulink" href={telHref}>{site.phone}</a></li>
+          <li>
+            <a class="ulink" href={whatsappHref} target="_blank" rel="noopener">
+              WhatsApp: {site.whatsapp}
+            </a>
+          </li>
+          {!isPlaceholder(site.email) && <li><a class="ulink" href={`mailto:${site.email}`}>{site.email}</a></li>}
+          <li style="margin-top:1rem">{site.address}</li>
+          {hours.map((line) => <li>{line}</li>)}
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <p class="foot-legal">
+        Bu sitedeki bilgiler genel bilgilendirme amaçlıdır; tanı ve tedavi yerine geçmez.
+        Şikâyetleriniz için bir sağlık kuruluşuna başvurunuz. © {year} {site.personName}.
+      </p>
+      <p class="foot-links">
+        <a class="ulink" href="/kvkk/">KVKK Aydınlatma Metni</a>
+        <a class="ulink" href="/cerez-politikasi/">Çerez Politikası</a>
+      </p>
+    </div>
+  </div>
+</footer>

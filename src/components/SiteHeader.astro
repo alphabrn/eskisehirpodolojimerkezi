@@ -1,0 +1,133 @@
+---
+import { site, telHref, whatsappHref, isPlaceholder } from '../data/site';
+import Icon from './Icon.astro';
+
+interface Props { overHero?: boolean }
+const { overHero = false } = Astro.props;
+
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+
+const links = [
+  { href: '/', label: 'Ana Sayfa', num: '01' },
+  { href: '/hizmetler/', label: 'Hizmetler', num: '02' },
+  { href: '/hakkinda/', label: 'Hakkında', num: '03' },
+  { href: '/rehber/', label: 'Rehber', num: '04' },
+  { href: '/iletisim/', label: 'İletişim', num: '05' },
+];
+
+function isActive(href: string): boolean {
+  const target = href.replace(/\/+$/, '') || '/';
+  if (target === '/') return path === '/';
+  return path === target || path.startsWith(`${target}/`);
+}
+---
+
+<header class="site-head" data-over={String(overHero)}>
+  <div class="shell shell--wide">
+    <div class="site-head__inner">
+      <a class="wordmark" href="/">
+        <span class="wordmark__name">{site.personName}</span>
+        <span class="wordmark__sub">{site.role} · {site.city}</span>
+      </a>
+
+      <nav class="nav" aria-label="Ana menü">
+        {
+          links.map((link) => (
+            <a href={link.href} aria-current={isActive(link.href) ? 'page' : undefined}>
+              {link.label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <div class="head-actions">
+        <a class="btn btn--line btn--sm head-cta" href={telHref}>
+          <Icon name="phone" size={16} />
+          Randevu
+        </a>
+        <button class="burger" type="button" data-menu-open aria-expanded="false" aria-controls="ana-menu">
+          <span class="vh">Menüyü aç</span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="ana-menu" data-open="false" aria-hidden="true">
+  <div class="menu__top">
+    <span class="wordmark">
+      <span class="wordmark__name">{site.personName}</span>
+      <span class="wordmark__sub">{site.role} · {site.city}</span>
+    </span>
+    <button class="menu__close" type="button" data-menu-close>
+      <span class="vh">Menüyü kapat</span>
+      <Icon name="close" size={20} />
+    </button>
+  </div>
+
+  <nav aria-label="Mobil menü">
+    <ul class="menu__nav">
+      {
+        links.map((link) => (
+          <li>
+            <a href={link.href} aria-current={isActive(link.href) ? 'page' : undefined}>
+              <span>{link.num}</span>
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
+  <div class="menu__foot">
+    <p class="menu__contact">
+      {isPlaceholder(site.phone) ? site.phone : site.phone}
+    </p>
+    <a class="btn btn--light" href={telHref}>
+      <Icon name="phone" size={17} />
+      Telefonla ara
+    </a>
+    <a class="btn btn--ghost-light" href={whatsappHref} target="_blank" rel="noopener">
+      <Icon name="whatsapp" size={17} />
+      WhatsApp
+    </a>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var openBtn = document.querySelector('[data-menu-open]');
+    var closeBtn = document.querySelector('[data-menu-close]');
+    var menu = document.getElementById('ana-menu');
+    if (!openBtn || !menu) return;
+
+    var lastFocus = null;
+
+    function setOpen(open) {
+      menu.setAttribute('data-open', open ? 'true' : 'false');
+      menu.setAttribute('aria-hidden', open ? 'false' : 'true');
+      openBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      document.documentElement.style.overflow = open ? 'hidden' : '';
+      if (open) {
+        lastFocus = document.activeElement;
+        var first = menu.querySelector('a, button');
+        if (first) first.focus();
+      } else if (lastFocus) {
+        lastFocus.focus();
+      }
+    }
+
+    openBtn.addEventListener('click', function () { setOpen(true); });
+    if (closeBtn) closeBtn.addEventListener('click', function () { setOpen(false); });
+    menu.addEventListener('click', function (e) {
+      if (e.target && e.target.closest('a')) setOpen(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && menu.getAttribute('data-open') === 'true') setOpen(false);
+    });
+  })();
+</script>

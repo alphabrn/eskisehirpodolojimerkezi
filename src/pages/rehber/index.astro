@@ -1,0 +1,101 @@
+---
+import { Picture } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import Label from '../../components/Label.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Icon from '../../components/Icon.astro';
+import ContactSection from '../../components/ContactSection.astro';
+import { img, STOCK_NOTE } from '../../images';
+import { articles, articlePath } from '../../content/articles';
+import { breadcrumbSchema } from '../../data/schema';
+
+const title = 'Ayak Sağlığı Rehberi – Eskişehir Podolog Ali Kadir Memişoğlu';
+const description =
+  'Ayak sağlığı rehberi: tırnak kesimi, ayakkabı seçimi ve ayak terlemesi hakkında bilgilendirme yazıları. Eskişehir Ayak Sağlığı Merkezi.';
+
+const schemas = [
+  breadcrumbSchema([
+    { label: 'Ana Sayfa', path: '/' },
+    { label: 'Rehber', path: '/rehber/' },
+  ]),
+];
+---
+
+<Layout title={title} description={description} path="/rehber/" schemas={schemas} overHero>
+  <section class="phero">
+    <div class="phero__media">
+      <Picture
+        src={img('cream')}
+        formats={['avif', 'webp']}
+        alt="Cilde nemlendirici krem uygulanırken çekilmiş yakın plan bir görüntü."
+        widths={[640, 1024, 1600, 2000]}
+        sizes="100vw"
+        loading="eager"
+        decoding="sync"
+        fetchpriority="high"
+      />
+    </div>
+    <div class="phero__scrim" aria-hidden="true"></div>
+    <div class="phero__inner">
+      <div class="shell shell--wide">
+        <Crumbs items={[{ label: 'Ana Sayfa', href: '/' }, { label: 'Rehber' }]} />
+        <Label num="04" text="Rehber" />
+        <h1>Ayak sağlığı rehberi</h1>
+        <p class="phero__lede">
+          Günlük bakımın temel konuları üzerine, sade ve bilgilendirme amaçlı yazılar.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="shell shell--wide">
+      <div class="g12" style="margin-bottom:clamp(2.5rem,6vw,4rem)">
+        <div class="c-6" data-reveal>
+          <p class="serif-lede" style="max-width:24ch">
+            Küçük alışkanlıklar, uzun vadede en çok fark yaratan şeydir.
+          </p>
+        </div>
+        <div class="c-5 start-8" data-reveal style="--reveal-delay:100ms">
+          <p class="muted">
+            Bu yazılar genel bilgilendirme amaçlıdır; tanı ve tedavi yerine geçmez. Şikâyetiniz
+            varsa bir sağlık profesyoneline başvurmanız önerilir.
+          </p>
+        </div>
+      </div>
+
+      <div class="guide-list">
+        {
+          articles.map((article, index) => (
+            <article class="guide-item" data-reveal style={`--reveal-delay:${index * 100}ms`}>
+              <a href={articlePath(article.slug)} style="display:block">
+                <div class="guide-item__frame">
+                  <Picture
+                    src={img(article.image)}
+                    formats={['avif', 'webp']}
+                    alt={article.imageAlt}
+                    widths={[360, 560, 820]}
+                    sizes="(min-width: 820px) 30vw, 100vw"
+                    loading="lazy"
+                  />
+                </div>
+                <p class="guide-item__meta">{article.kicker}</p>
+                <h2 style="font-size:var(--step-2)">{article.title}</h2>
+                <p>{article.summary}</p>
+                <p style="margin-top:1rem">
+                  <span class="arrow-link">
+                    Yazıyı oku
+                    <Icon name="arrowRight" size={16} />
+                  </span>
+                </p>
+              </a>
+            </article>
+          ))
+        }
+      </div>
+      <p class="small muted" style="margin-top:1.5rem">{STOCK_NOTE}</p>
+    </div>
+  </section>
+
+  <ContactSection />
+</Layout>

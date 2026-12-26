@@ -1,9 +1,9 @@
 /**
- * TÜM İLETİŞİM BİLGİLERİ BU DOSYADADIR.
- * -------------------------------------
+ * TÜM İLETİŞİM VE KURUM BİLGİLERİ BU DOSYADADIR.
+ * ----------------------------------------------
  * Aşağıdaki {{...}} alanlarını gerçek bilgilerle değiştirmeniz yeterlidir;
- * site genelindeki tüm telefon, WhatsApp, adres, saat ve harita alanları
- * otomatik olarak güncellenir. Başka hiçbir dosyaya dokunmanız gerekmez.
+ * site genelindeki tüm telefon, WhatsApp, adres, saat, harita, e-posta ve
+ * yasal metin alanları otomatik olarak güncellenir.
  *
  * Örnek doldurma:
  *   phone:     '0222 000 00 00'
@@ -15,7 +15,7 @@
  *   logo:      '/images/logo.svg'      (dosyayı public/images/ içine koyun)
  */
 export const site = {
-  // --- Kimlik (gerekirse düzenleyin) ---
+  // --- Kimlik ---
   personName: 'Ali Kadir Memişoğlu',
   role: 'Podolog',
   clinicName: 'Eskişehir Ayak Sağlığı Merkezi',
@@ -32,18 +32,27 @@ export const site = {
   mapEmbed: '{{HARITA}}',
   logo: '{{LOGO}}',
 
-  // --- İsteğe bağlı görsel alanları ---
-  // Boş bırakılırsa nötr bir görsel alanı gösterilir.
-  // Dosyayı public/images/ içine koyup '/images/dosya.jpg' şeklinde yazın.
-  heroImage: '',
-  aboutImage: '',
+  // --- İletişim sayfası ve yasal metinler için ---
+  email: '{{EPOSTA}}',
+  /** Ulaşım / otopark notu. Örn. 'Tramvay ... durağına 3 dakika; sokak içi otopark mevcuttur.' */
+  directions: '{{ULASIM}}',
+  /** KVKK metinlerinde geçen veri sorumlusu unvanı */
+  dataController: '{{VERI_SORUMLUSU}}',
+  /** Hakkında sayfasındaki portre fotoğrafı: '/images/portre.jpg' */
+  portrait: '{{PORTRE}}',
+
+  // --- Hakkında sayfasındaki mesleki bilgiler ---
+  // Uydurma bilgi yazılmaması için yer tutucu bırakıldı.
+  // Doldurulmayan alanlar sayfada gösterilmez değil, yer tutucu olarak görünür.
+  bioEducation: '{{EGITIM}}',
+  bioExperience: '{{DENEYIM}}',
+  bioMemberships: '{{UYELIKLER}}',
 
   // Paylaşım görseli (WhatsApp / Facebook / X önizlemesi)
   ogImage: '/og.png',
 
   // Arama motorları için makine okunur çalışma saatleri (isteğe bağlı).
   // Boş bırakılırsa yapısal veriye eklenmez. Biçim: 'Mo-Fr 09:00-18:00'
-  // Örnek: ['Mo-Fr 09:00-18:00', 'Sa 10:00-16:00']
   openingHoursSchema: [] as string[],
 };
 
@@ -57,11 +66,15 @@ export const telHref: string = isPlaceholder(site.phone)
   ? `tel:${site.phone}`
   : `tel:${site.phone.replace(/[^\d+]/g, '')}`;
 
-/** WhatsApp: wa.me bağlantısı, hazır mesaj metniyle. */
 export const whatsappText = 'Merhaba, randevu hakkında bilgi almak istiyorum.';
-export const whatsappHref: string = isPlaceholder(site.whatsapp)
-  ? `https://wa.me/${site.whatsapp}`
-  : `https://wa.me/${site.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(whatsappText)}`;
+
+/** WhatsApp bağlantısı. Özel metin verilebilir (randevu formu bunu kullanır). */
+export function whatsappLink(message: string = whatsappText): string {
+  if (isPlaceholder(site.whatsapp)) return `https://wa.me/${site.whatsapp}`;
+  return `https://wa.me/${site.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(message)}`;
+}
+
+export const whatsappHref: string = whatsappLink();
 
 /** Google Haritalar'da adresi açan bağlantı (adres doldurulduysa). */
 export const mapsHref: string | null = isPlaceholder(site.address)
@@ -71,6 +84,15 @@ export const mapsHref: string | null = isPlaceholder(site.address)
 /** Çalışma saatlerini satır satır döndürür (satır sonu \n ile ayrılır). */
 export function hoursLines(): string[] {
   return site.hours.split('\n').map((line) => line.trim()).filter(Boolean);
+}
+
+/** 'Pazartesi - Cuma: 09:00 - 18:00' satırını etiket/değer olarak ayırır. */
+export function hoursRows(): { label: string; value: string }[] {
+  return hoursLines().map((line) => {
+    const index = line.indexOf(':');
+    if (index === -1) return { label: line, value: '' };
+    return { label: line.slice(0, index).trim(), value: line.slice(index + 1).trim() };
+  });
 }
 
 /** Mutlak (canonical) adres üretir. */

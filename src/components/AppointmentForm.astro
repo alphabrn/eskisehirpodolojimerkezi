@@ -1,0 +1,109 @@
+---
+import Icon from './Icon.astro';
+import { site, isPlaceholder } from '../data/site';
+import { services } from '../content/services';
+
+const waDigits = isPlaceholder(site.whatsapp) ? '' : site.whatsapp.replace(/\D/g, '');
+const ready = waDigits.length > 0;
+---
+
+<form class="form" id="randevu-formu" data-wa={waDigits} data-ready={String(ready)} novalidate>
+  <div class="form__two">
+    <div class="field">
+      <label for="ad">Ad Soyad</label>
+      <input id="ad" name="ad" type="text" autocomplete="name" required placeholder="Adınız ve soyadınız" />
+    </div>
+    <div class="field">
+      <label for="telefon">Telefon</label>
+      <input id="telefon" name="telefon" type="tel" autocomplete="tel" required placeholder="05xx xxx xx xx" />
+    </div>
+  </div>
+
+  <div class="form__two">
+    <div class="field">
+      <label for="hizmet">İlgilendiğiniz hizmet</label>
+      <select id="hizmet" name="hizmet">
+        <option value="">Seçiniz (isteğe bağlı)</option>
+        {services.map((service) => <option value={service.title}>{service.title}</option>)}
+        <option value="Emin değilim">Emin değilim</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="zaman">Tercih edilen gün / saat</label>
+      <input id="zaman" name="zaman" type="text" placeholder="Örn. Salı öğleden sonra" />
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="mesaj">Mesajınız</label>
+    <textarea id="mesaj" name="mesaj" rows="4" placeholder="Şikâyetiniz veya sorunuz hakkında kısa bir not"></textarea>
+    <p class="field__hint">
+      Lütfen bu alana sağlık geçmişinize dair ayrıntılı bilgi yazmayınız; ayrıntılar randevuda
+      değerlendirilir.
+    </p>
+  </div>
+
+  <div class="field">
+    <label class="check" for="kvkk">
+      <input id="kvkk" name="kvkk" type="checkbox" required />
+      <span>
+        <a href="/kvkk/">KVKK Aydınlatma Metni</a>’ni okudum; iletişim bilgilerimin randevu
+        talebimin değerlendirilmesi amacıyla işlenmesini kabul ediyorum.
+      </span>
+    </label>
+  </div>
+
+  <div>
+    <button class="btn btn--solid" type="submit">
+      <Icon name="whatsapp" size={17} />
+      WhatsApp ile gönder
+    </button>
+    <p class="form__status" id="form-durum" role="status" aria-live="polite"></p>
+  </div>
+
+  <p class="small muted">
+    Form gönderilmez; girdiğiniz bilgilerden bir WhatsApp mesajı hazırlanır ve WhatsApp
+    uygulamanızda açılır. Bilgileriniz bu sitede saklanmaz.
+  </p>
+</form>
+
+<script is:inline>
+  (function () {
+    var form = document.getElementById('randevu-formu');
+    if (!form) return;
+    var status = document.getElementById('form-durum');
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      var data = new FormData(form);
+      var get = function (key) { return (data.get(key) || '').toString().trim(); };
+
+      var lines = ['Randevu talebi', ''];
+      lines.push('Ad Soyad: ' + get('ad'));
+      lines.push('Telefon: ' + get('telefon'));
+      if (get('hizmet')) lines.push('Hizmet: ' + get('hizmet'));
+      if (get('zaman')) lines.push('Tercih edilen gün/saat: ' + get('zaman'));
+      if (get('mesaj')) lines.push('Mesaj: ' + get('mesaj'));
+
+      var text = lines.join('\n');
+      var digits = form.getAttribute('data-wa');
+
+      if (form.getAttribute('data-ready') !== 'true' || !digits) {
+        if (status) {
+          status.textContent =
+            'WhatsApp numarası henüz tanımlı değil. Lütfen telefonla arayarak randevu oluşturun.';
+        }
+        return;
+      }
+
+      if (status) status.textContent = 'WhatsApp açılıyor…';
+      window.open('https://wa.me/' + digits + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    });
+  })();
+</script>

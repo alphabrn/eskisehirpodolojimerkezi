@@ -1,0 +1,65 @@
+---
+interface Props {
+  items: { id: string; title: string }[];
+  title?: string;
+}
+const { items, title = 'İçindekiler' } = Astro.props;
+---
+
+<nav class="toc" aria-label={title}>
+  <p class="toc__title">{title}</p>
+  <ol>
+    {
+      items.map((item) => (
+        <li>
+          <a href={`#${item.id}`} data-toc-link={item.id}>{item.title}</a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<script is:inline>
+  (function () {
+    /* Bölümler bu bileşenden SONRA geldiği için DOM hazır olana kadar beklenir. */
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+
+    function init() {
+    var links = document.querySelectorAll('[data-toc-link]');
+    if (!links.length || !('IntersectionObserver' in window)) return;
+
+    var map = {};
+    links.forEach(function (link) {
+      var id = link.getAttribute('data-toc-link');
+      var section = document.getElementById(id);
+      if (section) map[id] = link;
+    });
+
+    var visible = {};
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          visible[entry.target.id] = entry.isIntersecting;
+        });
+        var current = null;
+        Object.keys(map).forEach(function (id) {
+          if (visible[id] && !current) current = id;
+        });
+        links.forEach(function (link) {
+          link.classList.toggle('is-active', link.getAttribute('data-toc-link') === current);
+        });
+      },
+      { rootMargin: '-15% 0px -70% 0px', threshold: 0 }
+    );
+
+    Object.keys(map).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+    }
+  })();
+</script>
